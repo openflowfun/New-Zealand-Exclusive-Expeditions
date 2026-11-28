@@ -1,0 +1,30 @@
+{# {"slug": "services/on-location-guest-support", "section": "services", "title": "Dedicated On-Location Guest Support", "description": "A dedicated NZEE representative who may accompany you throughout your South Island journey, staying at the same hotels and lodges where appropriate, with 24-hour support arrangements available."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Service 06 · Dedicated On-Location Guest Support', 'Someone beside you, <em>throughout.</em>', 'One of our key differentiating features: dedicated personnel who may accompany you throughout your entire South Island journey.', img='lodge-window', num='06') }}
+
+{{ m.statement('Where appropriate, our representatives stay at the same hotels, luxury lodges or resorts as our guests, so they remain readily accessible should assistance be required.') }}
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    {{ m.head('', 'Continuity of Service', 'Prompt help, <em>whenever it is needed.</em>') }}
+    {{ m.itemgrid([
+      {'icon':'car','t':'Transportation','d':'Changes to timings, routes and vehicles, handled immediately.'},
+      {'icon':'calendar','t':'Itinerary changes','d':'A late start, an extra day, a new idea: rearranged on the spot.'},
+      {'icon':'dining','t':'Reservations','d':'Tables, tee times, flights and experiences secured on your behalf.'},
+      {'icon':'person','t':'Personal requirements','d':'Pharmacy runs, laundry, gifts, children\'s needs: nothing is too small.'},
+      {'icon':'weather','t':'Unexpected circumstances','d':'Weather, closures or emergencies managed calmly, with alternatives ready.'},
+      {'icon':'clock','t':'24-hour support','d':'Dedicated 24-hour arrangements may be available, subject to individual service requirements and appropriate staffing.'}
+    ], 3) }}
+  </div>
+</section>
+
+{{ m.split('suite', 'Why It Matters', 'Never on hold. <em>Never alone.</em>',
+ '<p>Call centres and booking apps cannot open a door, rearrange a dinner or reassure a family when plans change in a remote valley. A dedicated representative who knows you, your itinerary and the region can.</p><p>Our on-location support provides continuity from your first welcome to your final farewell: one familiar face, one trusted point of contact.</p>', cta=('/services/language-cultural-assistance/','Multilingual support')) }}
+
+{{ m.service_next(services, 'on-location-guest-support') }}
+{{ m.filmstrip(['lodge-snow', 'suite', 'lodge-window', 'dining-waterfront', 'kaikoura-coast'], 'Plates · Field Journal', 'Wherever you stay, <em>we are near.</em>') }}
+
+{{ m.cta_band() }}
+{% endblock %}

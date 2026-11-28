@@ -1,0 +1,58 @@
+{# {"slug": "south-island-experiences", "section": "experiences", "title": "South Island Luxury Experiences", "description": "Queenstown, Wānaka, Aoraki/Mount Cook, Lake Tekapo, Milford Sound, Fiordland and beyond: luxury lodges, helicopter excursions, private winery experiences, golf, skiing and private retreats across New Zealand's South Island."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('South Island Luxury Experiences', 'An island of <em>extraordinary</em> places.', 'New Zealand\'s South Island is internationally recognised for its extraordinary natural landscapes, alpine destinations, remote locations and luxury travel experiences. Discover them with a dedicated professional team managing every step of your journey.', img='milford-mitre', video='milford', vstart=4) }}
+
+<section class="sec" id="map">
+  <div class="container">
+    {{ m.head('01', 'The Destinations', 'Thirteen regions. <em>One trusted partner.</em>', 'Select a destination on the map to explore. From our base in Christchurch, we coordinate travel to every corner of the island.') }}
+    <div class="map" data-map>
+      <div data-map-svg data-reveal></div>
+      <div class="map__panel" data-reveal>
+        <span class="eyebrow" data-map-region></span>
+        <p class="map__name" data-map-name></p>
+        <p class="map__coord" data-map-coord></p>
+        <p class="map__desc" data-map-desc></p>
+        <div class="map__list">{% for d in destinations %}<button type="button" data-map-btn>{{ d.name }}</button>{% endfor %}</div>
+      </div>
+    </div>
+    <script type="application/json" id="dest-data">{{ destinations | tojson }}</script>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="dgrid" data-stagger>
+      {%- for d in destinations %}
+      <article class="dcard" id="{{ d.name | slug }}">
+        <div class="dcard__art">{{ img(d.photo, sizes='(max-width:720px) 100vw, 33vw') | safe }}</div>
+        <div class="dcard__body">
+          <span class="dcard__n">{{ '%02d' % loop.index }} · {{ d.region }}</span>
+          <h2 class="dcard__t">{{ d.name }}</h2>
+          <p class="dcard__c">{{ d.coord }}</p>
+          <p class="dcard__d">{{ d.d }}</p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experiences">
+  <div class="container">
+    {{ m.head('02', 'Luxury Experiences', 'Curated for those who <em>seek the exceptional.</em>') }}
+    <ul class="xgrid" data-stagger>
+      {%- for x in [('lodge','Exclusive luxury lodges'),('hotel','Five-star hotels and resorts'),('villa','Private villas'),('heli','Helicopter excursions'),('scenic','Private scenic flights'),('golf','Premium golf courses'),('wine','Exclusive winery experiences'),('dining','Fine dining'),('ski','Skiing and snow experiences'),('hiking','Private guided hiking'),('adventure','Adventure tourism'),('wildlife','Wildlife and nature experiences'),('retreat','Private retreats'),('shopping','Luxury shopping'),('corporate','Corporate hospitality'),('mountain','Your own itinerary')] %}
+      <li>{{ m.icon(x[0]) }}<b>{{ x[1] }}</b></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ m.statement('Be inspired by New Zealand, with the convenience and reassurance of a dedicated professional team managing every moment of your journey.') }}
+
+{{ m.filmstrip(['shotover-jet', 'kaikoura-dolphins', 'vineyard-rows', 'ski-plane', 'wanaka-roys', 'milford-falls', 'kaikoura-seal'], 'Plates · Field Journal', 'Moments, <em>arranged.</em>') }}
+
+{{ m.cta_band(title='Where will your <em>journey</em> begin?', img='tekapo-milkyway') }}
+{% endblock %}

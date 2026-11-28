@@ -1,0 +1,42 @@
+{# {"slug": "services", "section": "services", "title": "Our Services", "description": "Luxury executive transportation, security and personal protection, bespoke destination management, VIP concierge, language assistance and dedicated on-location guest support across New Zealand's South Island."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Our Services', 'One partner. <em>Every detail.</em>', 'Six integrated disciplines, delivered by a single, accountable team, so your only responsibility is to enjoy New Zealand.', img='aoraki-peak', video='aoraki-valley', vstart=10) }}
+
+{{ m.statement('Transportation, protection, planning, concierge, language and personal support: seamlessly combined, discreetly delivered and tailored to every guest.') }}
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    <div class="scards" data-stagger>
+      {%- for s in services %}
+      <a class="scard" href="/services/{{ s.slug }}/">
+        <div class="scard__img">{{ img(s.img, sizes='(max-width:1080px) 100vw, 50vw') | safe }}</div>
+        <div class="scard__body">
+          <span class="scard__num">{{ s.num }}</span>
+          <h2 class="scard__t">{{ s.title }}</h2>
+          <p class="scard__d">{{ s.short }}</p>
+          <span class="link-arrow">Discover</span>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--light">
+  <div class="container twocol">
+    <div class="sticky-col">{{ m.head('', 'Why integrated matters', 'No hand-offs. <em>No gaps.</em>') }}</div>
+    <div class="prose" data-reveal>
+      <p class="lead" style="color:#1b1a17">When your driver, your protection, your itinerary and your concierge all answer to the same team, nothing is lost between suppliers.</p>
+      <p>Most travellers piece together transfers, guides, security and bookings from separate providers, each with their own standards and schedules. We bring them together under one standard of care, and one point of contact for you and your travel advisor.</p>
+      <p>Every service can be engaged individually, or combined into a fully managed South Island journey.</p>
+      <div style="margin-top:2rem">{{ m.btn('/private-enquiries/', 'Arrange Your Private Expedition', 'dark') }}</div>
+    </div>
+  </div>
+</section>
+
+{{ m.filmstrip(['rr-black-road', 'security-bw', 'heli-cockpit', 'dining-plate', 'suite', 'jet-cabin'], 'Plates · Field Journal', 'Six disciplines, <em>one standard.</em>') }}
+
+{{ m.cta_band(img='jet-snow') }}
+{% endblock %}

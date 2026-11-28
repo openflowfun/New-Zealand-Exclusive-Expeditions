@@ -1,0 +1,59 @@
+{# {"slug": "services/executive-transportation", "section": "services", "title": "Luxury Executive Transportation", "description": "Private luxury executive transportation throughout New Zealand's South Island: VIP airport transfers, multi-day expeditions and chauffeured travel in Range Rover, Mercedes-Benz, BMW, Audi and other premium vehicles."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Service 01 · Luxury Executive Transportation', 'Your vehicle, <em>chosen for you.</em>', 'Private luxury executive transportation throughout New Zealand\'s South Island, with premium vehicles individually selected according to each guest\'s preferences and travel requirements.', img='suv-mountains', num='01', video='alpine-drive-aerial', vstart=2) }}
+
+{{ m.split('sclass-interior', 'Flexible Vehicle Sourcing', 'Never a <em>predetermined</em> fleet.',
+ '<p>We do not restrict our guests to a fixed fleet. Instead, we source suitable luxury vehicles according to your individual preferences, passenger numbers, luggage requirements and itinerary.</p><p>Whether you prefer the commanding presence of a Range Rover on alpine roads, the refinement of a Mercedes-Benz saloon for business in Christchurch, or a combination of vehicles for family and luggage, every journey begins with the right car.</p>', pos='center') }}
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    {{ m.head('', 'Preferred Marques', 'Accommodating your <em>preferred</em> automotive brands.') }}
+    <ul class="brands" data-stagger>
+      <li>Range Rover<small>Luxury SUV</small></li>
+      <li>Mercedes-Benz<small>Executive &amp; SUV</small></li>
+      <li>BMW<small>Executive &amp; SUV</small></li>
+      <li>Audi<small>Executive &amp; SUV</small></li>
+      <li>Other Marques<small>Premium &amp; luxury manufacturers</small></li>
+    </ul>
+    <p class="field__hint" style="margin-top:1rem">Vehicle availability is confirmed at the time of booking. Brand names are used for identification only.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    {{ m.head('', 'Transportation Services', 'Every journey, <em>privately arranged.</em>') }}
+    {{ m.itemgrid([
+      {'icon':'car','t':'Private airport transfers'},
+      {'icon':'plane','t':'VIP airport arrivals and departures'},
+      {'icon':'lodge','t':'Luxury hotel and resort transfers'},
+      {'icon':'mountain','t':'Multi-day South Island expeditions'},
+      {'icon':'briefcase','t':'Corporate and executive transportation'},
+      {'icon':'route','t':'Private intercity transportation'},
+      {'icon':'golf','t':'Golf and skiing transportation'},
+      {'icon':'shopping','t':'Luxury shopping transportation'},
+      {'icon':'event','t':'Private event transportation'},
+      {'icon':'calendar','t':'Dedicated transportation throughout extended holidays'},
+      {'icon':'luggage','t':'Additional luggage and support vehicles where required'}
+    ], 3) }}
+  </div>
+</section>
+
+<section class="sec sec--light">
+  <div class="container">
+    {{ m.head('', 'How It Works', 'From preference <em>to pavement.</em>') }}
+    <ol class="process" data-stagger>
+      <li><b>Share your preferences</b><p>Passenger numbers, luggage, preferred marque and your itinerary, directly or through your travel advisor.</p></li>
+      <li><b>We source &amp; confirm</b><p>Suitable vehicles are sourced, inspected and confirmed, with support vehicles added where required.</p></li>
+      <li><b>Routes are assessed</b><p>Route and destination assessments, with road and weather conditions monitored ahead of travel.</p></li>
+      <li><b>You simply arrive</b><p>Met on arrival, assisted with luggage and driven in comfort, with no self-driving and no unfamiliar roads.</p></li>
+    </ol>
+  </div>
+</section>
+
+{{ m.service_next(services, 'executive-transportation') }}
+{{ m.filmstrip(['rolls-grille', 'rr-interior', 'interior-detail', 'rr-grille', 'merc-black', 'road-aoraki'], 'Plates · Field Journal', 'The vehicle is <em>only the beginning.</em>') }}
+
+{{ m.cta_band(img='road-pukaki') }}
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "aoraki-valley": {"id": "3214448", "page": "icecaps-covering-the-mountains-ranges-3214448", "title": "Aoraki / Mount Cook, Hooker Valley", "region": "Canterbury", "poster": "hero-aoraki-dusk",
+    "files": {"2160": "3214448-uhd_3840_2160_25fps.mp4", "1440": "3214448-uhd_2560_1440_25fps.mp4", "1080": "3214448-hd_1920_1080_25fps.mp4", "720": "3214448-hd_1280_720_25fps.mp4"}},
+  "alpine-drive": {"id": "40412888", "page": "car-travels-on-scenic-mountain-road-at-dusk-40412888", "title": "The Private Road", "region": "Alpine passes", "poster": "road-aoraki",
+    "files": {"2160": "17266668_3840_2160_60fps.mp4", "1440": "17266667_2560_1440_60fps.mp4", "1080": "17266666_1920_1080_60fps.mp4", "720": "17266665_1280_720_60fps.mp4"}},
+  "alpine-drive-aerial": {"id": "40412906", "page": "aerial-view-of-car-on-scenic-mountain-road-40412906", "title": "Alpine highway from above", "region": "Southern Alps", "poster": "road-aoraki",
+    "files": {"2160": "17267174_3840_2160_60fps.mp4", "1440": "17267173_2560_1440_60fps.mp4", "1080": "17267172_1920_1080_60fps.mp4", "720": "17267171_1280_720_60fps.mp4"}},
+  "milford": {"id": "35834317", "page": "moody-milford-sound-fjordscape-in-new-zealand-35834317", "title": "Piopiotahi · Milford Sound", "region": "Fiordland", "poster": "milford-mitre",
+    "files": {"2160": "15194905_4096_2160_30fps.mp4", "1440": "15194904_2730_1440_30fps.mp4", "1080": "15194903_2048_1080_30fps.mp4", "720": "15194902_1366_720_30fps.mp4"}},
+  "hooker-lake": {"id": "3210566", "page": "a-valley-of-water-residue-from-the-melting-snow-on-the-mountain-sides-3210566", "title": "Hooker Lake", "region": "Aoraki Mackenzie", "poster": "glacier-valley",
+    "files": {"2160": "3210566-uhd_3840_2160_25fps.mp4", "1440": "3210566-uhd_2560_1440_25fps.mp4", "1080": "3210566-hd_1920_1080_25fps.mp4", "720": "3210566-hd_1280_720_25fps.mp4"}},
+  "hooker-track": {"id": "3209953", "page": "a-boardwalk-built-as-a-trail-towards-the-mountain-areas-3209953", "title": "Hooker Valley Track", "region": "Aoraki Mackenzie", "poster": "alps-mist",
+    "files": {"2160": "3209953-uhd_3840_2160_25fps.mp4", "1440": "3209953-uhd_2560_1440_25fps.mp4", "1080": "3209953-hd_1920_1080_25fps.mp4", "720": "3209953-hd_1280_720_25fps.mp4"}},
+  "alpine-lake-aerial": {"id": "30404224", "page": "scenic-aerial-view-of-mountain-landscape-30404224", "title": "High-country lake from the air", "region": "Southern Lakes", "poster": "queenstown-dusk",
+    "files": {"2160": "13030331_3840_2160_30fps.mp4", "1440": "13030330_2560_1440_30fps.mp4", "1080": "13030329_1920_1080_30fps.mp4", "720": "13030328_1280_720_30fps.mp4"}}
+}

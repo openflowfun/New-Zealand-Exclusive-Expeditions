@@ -1,0 +1,86 @@
+{# {"slug": "about", "section": "about", "title": "About Us", "description": "New Zealand Exclusive Expeditions is a New Zealand-owned luxury executive transportation, security, destination management and bespoke travel company based in Christchurch, serving discerning travellers throughout the South Island."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('About Us', 'Far more than <em>executive transportation.</em>', 'A New Zealand-owned luxury executive transportation, security, destination management and bespoke travel services company, specialising in exclusive travel experiences throughout New Zealand\'s South Island.', img='road-pukaki', video='hooker-lake', vstart=4) }}
+
+{{ m.statement('We are an integrated luxury travel, hospitality, security and destination management brand, designed to deliver exceptional experiences for some of the world\'s most discerning travellers.', 'New Zealand Exclusive Expeditions · Christchurch') }}
+
+{{ m.split('christchurch-avon', 'Who We Are', 'Your dedicated representative <em>on the ground.</em>',
+ '<p>The company is designed to serve high-net-worth and ultra-high-net-worth individuals, affluent families, corporate executives, celebrities, VIPs, international business delegations and discerning international travellers.</p><p>We combine luxury executive transportation with professional security and personal protection arrangements, personalised travel management, dedicated guest assistance, concierge services, language support and local destination expertise.</p><p><strong>Unlike conventional tourism companies, we operate as a dedicated on-the-ground representative for international guests and their respective travel advisors.</strong> Our guests have the freedom to design their own itineraries through their preferred international travel agencies, while we professionally coordinate and execute their arrangements throughout the South Island.</p><p>Our objective is to allow guests to experience New Zealand in exceptional comfort, privacy and confidence, without the responsibilities of self-driving, navigating unfamiliar roads or managing complex travel logistics.</p>', num='01', cta=('/services/','Discover Our Services')) }}
+
+<section class="sec" id="mission">
+  <div class="container">
+    {{ m.head('02', 'Mission &amp; Vision', 'What guides <em>every journey.</em>') }}
+    <div class="mv">
+      <article data-reveal>
+        <p class="eyebrow">Our Mission</p>
+        <h3>The pinnacle of care.</h3>
+        <p>To provide the pinnacle of luxury executive transportation, bespoke travel management and personalised guest services throughout New Zealand's South Island, delivering the utmost safety and security, exceptional comfort, absolute discretion and world-class hospitality.</p>
+        <p>Our mission is to ensure every guest experiences New Zealand with complete confidence and peace of mind, knowing their transportation, personal safety, travel arrangements and individual requirements are being managed with the highest degree of professionalism, care and attention to detail.</p>
+      </article>
+      <article data-reveal data-delay=".12">
+        <p class="eyebrow">Our Vision</p>
+        <h3>New Zealand's premier partner.</h3>
+        <p>To establish New Zealand Exclusive Expeditions as New Zealand's premier luxury executive transportation, security and destination management company, internationally recognised for exceptional service, operational excellence, discretion and an uncompromising commitment to guest safety.</p>
+        <p>Our vision is to become the preferred New Zealand partner for prestigious international luxury travel agencies, family offices, private concierge companies and high-net-worth travellers seeking an unparalleled South Island experience.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="values">
+  <div class="container">
+    {{ m.head('03', 'Core Company Values', 'Ten principles, <em>without exception.</em>', 'These values shape every decision we make, from the vehicle we select to the way we protect your privacy.') }}
+    <ol class="vgrid" data-stagger>
+      {%- for v in ['Safety and security','Exclusivity','Professionalism','Excellence','Integrity','Privacy and discretion','Personalisation','Reliability','Cultural respect','Exceptional New Zealand hospitality'] %}
+      <li><span>{{ '%02d' % loop.index }}</span><b>{{ v }}</b></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--light" id="how-we-work">
+  <div class="container">
+    {{ m.head('04', 'How We Work', 'Your plans. <em>Our execution.</em>', 'We never restrict guests to predetermined touring packages or conventional group schedules. Instead, we work alongside you and your travel advisor.') }}
+    <ol class="process process--light" data-stagger>
+      <li><b>You design your journey</b><p>Plan your preferred New Zealand itinerary with your existing international travel advisor, entirely on your terms.</p></li>
+      <li><b>We coordinate before you arrive</b><p>Pre-arrival itinerary coordination, vehicle sourcing, safety planning and communication with your advisor.</p></li>
+      <li><b>We execute on the ground</b><p>Transportation, accommodation, dining, experiences and protection, managed daily by one accountable team.</p></li>
+      <li><b>We adapt in real time</b><p>Real-time itinerary adjustments and alternative arrangements whenever weather or circumstances change.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="who-we-serve">
+  <div class="container twocol">
+    <div class="sticky-col">
+      {{ m.head('05', 'Who We Serve', 'Trusted by those who <em>expect more.</em>') }}
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Our guests</p>
+      <ul class="chips" data-stagger style="margin:1.4rem 0 3.4rem">
+        {%- for g in ['High-net-worth individuals (HNWIs)','Ultra-high-net-worth individuals (UHNWIs)','Affluent international families','Corporate executives','Business owners and entrepreneurs','Celebrities','Professional athletes','VIP travellers','International business delegations','Guests requiring enhanced privacy and security'] %}<li>{{ g }}</li>{% endfor %}
+      </ul>
+      <p class="eyebrow" data-reveal>Our commercial partners</p>
+      <ul class="chips" data-stagger style="margin:1.4rem 0 3.4rem">
+        {%- for g in ['International luxury travel agencies','Bespoke travel advisors','Private concierge companies','Family offices','Corporate travel management companies','Executive protection companies','Private aviation companies','Luxury hospitality providers'] %}<li>{{ g }}</li>{% endfor %}
+      </ul>
+      <p class="eyebrow" data-reveal>Welcoming guests from</p>
+      <ul class="markets" data-stagger style="margin-top:1.4rem">
+        <li><small>Asia</small>Hong Kong</li><li><small>Asia</small>Singapore</li><li><small>Asia</small>Mainland China</li><li><small>South Asia</small>India</li>
+        <li><small>North America</small>United States</li><li><small>Oceania</small>Australia</li><li><small>Europe</small>United Kingdom</li><li><small>Middle East</small>United Arab Emirates</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="statement container" style="text-align:center">
+  <p class="eyebrow" data-reveal style="margin-bottom:2rem">Our promise</p>
+  <p class="statement__text" data-scrub-words style="max-width:none">Luxury. Exclusivity. Trust. Security. Professionalism. Privacy. <em style="color:var(--gold-hi)">Exceptional Service.</em></p>
+</section>
+
+{{ m.filmstrip(['christchurch-avon', 'christchurch-tram', 'tekapo-church', 'lodge-window', 'dining-table', 'rr-interior', 'alps-mist'], 'Plates · Field Journal', 'From Ōtautahi to the Alps') }}
+
+{{ m.cta_band() }}
+{% endblock %}

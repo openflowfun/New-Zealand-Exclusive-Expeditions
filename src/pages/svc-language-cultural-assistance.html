@@ -1,0 +1,42 @@
+{# {"slug": "services/language-cultural-assistance", "section": "services", "title": "Language & Cultural Assistance", "description": "Professional interpreters, translators and multilingual support personnel in Mandarin, Cantonese, Hindi and other languages, with care for cultural customs, religious practices and dietary requirements."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Service 05 · Language &amp; Cultural Assistance', 'Understood, <em>everywhere you go.</em>', 'Recognising the diverse cultural backgrounds of our international guests, we provide access to professional interpreters, translators and multilingual support personnel.', img='queenstown-dusk', num='05') }}
+
+<section class="sec">
+  <div class="container">
+    {{ m.head('', 'Languages', 'Speaking <em>your</em> language.', 'Where requested, language support personnel may accompany guests throughout their South Island journey.') }}
+    <ul class="brands" data-stagger>
+      <li lang="zh-Hans">普通话<small>Mandarin</small></li>
+      <li lang="zh-Hant">廣東話<small>Cantonese</small></li>
+      <li lang="hi">हिन्दी<small>Hindi</small></li>
+      <li>English<small>Native</small></li>
+      <li>&amp; more<small>According to individual guest requirements</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="container">
+    {{ m.head('', 'Cultural Care', 'Respect for every <em>custom.</em>') }}
+    {{ m.itemgrid([
+      {'icon':'speaker','t':'Professional interpreters','d':'For meetings, experiences, medical or official appointments and everyday conversation.'},
+      {'icon':'doc','t':'Translators','d':'Written translation of itineraries, menus, documents and correspondence.'},
+      {'icon':'person','t':'Multilingual support personnel','d':'Accompanying you throughout your journey where requested.'},
+      {'icon':'globe','t':'Cultural customs','d':'Itineraries and service shaped around your cultural expectations.'},
+      {'icon':'faith','t':'Religious practices','d':'Prayer times, places of worship and observances accommodated.'},
+      {'icon':'dining','t':'Dietary requirements','d':'Halal, vegetarian, Jain, kosher and other requirements communicated in advance.'},
+      {'icon':'family','t':'Individual family preferences','d':'Children, elders and every family member cared for personally.'}
+    ], 2) }}
+  </div>
+</section>
+
+{{ m.split('christchurch-tram', 'Future-ready', 'A website, too, <em>in your language.</em>',
+ '<p>We are preparing Simplified Chinese, Traditional Chinese and Hindi versions of this website, so guests and partners can explore our services in the language they are most comfortable with.</p><p>In the meantime, our team is happy to correspond in your preferred language on request.</p>', reverse=true) }}
+
+{{ m.service_next(services, 'language-cultural-assistance') }}
+{{ m.filmstrip(['christchurch-tram', 'christchurch-autumn', 'christchurch-pier', 'queenstown-town', 'dining-table'], 'Plates · Field Journal', 'At home, <em>far from home.</em>') }}
+
+{{ m.cta_band() }}
+{% endblock %}

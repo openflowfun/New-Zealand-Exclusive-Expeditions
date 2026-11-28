@@ -1,0 +1,22 @@
+{# {"slug": "photo-credits", "section": "legal", "title": "Photo Credits", "eyebrow": "Credits", "h1": "Photo <em>credits.</em>", "art": "6|gold", "updated": "November 2026", "description": "Photography credits for the New Zealand Exclusive Expeditions website."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Credits', 'Photo <em>credits.</em>', 'Photography and film used under the Unsplash and Pexels licences. Our thanks to the creators whose work brings the South Island to life.', img='alps-mist') }}
+<section class="sec">
+  <div class="container">
+    <ul class="credits" data-stagger>
+      {%- for k, p in photos.items() %}
+      <li><a href="https://unsplash.com/photos/{{ p.id }}" rel="noopener" target="_blank"><span class="credits__img"><img src="{{ ph(k, 400, 300) }}" alt="" loading="lazy"></span><span class="credits__t">{{ p.alt }}</span><span class="credits__s">Unsplash · {{ p.id }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <h2 class="h3" style="margin:4rem 0 1.4rem">Film</h2>
+    <ul class="credits" data-stagger>
+      {%- for k, v in videos.items() %}
+      <li><a href="https://www.pexels.com/video/{{ v.page }}/" rel="noopener" target="_blank"><span class="credits__img"><img src="{{ ph(v.poster, 400, 300) }}" alt="" loading="lazy"></span><span class="credits__t">{{ v.title }} · {{ v.region }}</span><span class="credits__s">Pexels · {{ v.id }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <p class="field__hint" style="margin-top:2rem">Photography used under the Unsplash Licence; film used under the Pexels Licence. Imagery to be progressively replaced with commissioned NZEE photography and film.</p>
+  </div>
+</section>
+{% endblock %}

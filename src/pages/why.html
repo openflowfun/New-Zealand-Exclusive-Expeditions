@@ -1,0 +1,60 @@
+{# {"slug": "why-nzee", "section": "why", "title": "Why Choose New Zealand Exclusive Expeditions", "description": "Why travel with NZEE rather than self-driving or conventional tour operators: private executive transport, enhanced safety and security, complete flexibility, privacy and dedicated personal assistance."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Why Choose NZEE', 'The South Island, <em>without the strain.</em>', 'New Zealand\'s South Island is internationally recognised for its extraordinary landscapes, alpine destinations, remote locations and luxury travel experiences. Exploring it independently, however, is rarely as simple as it looks.', img='highcountry-road', video='hooker-track', vstart=1) }}
+
+<section class="sec">
+  <div class="container">
+    {{ m.head('01', 'Independent Travel vs NZEE', 'What changes when <em>we take the wheel.</em>') }}
+    <div class="compare" data-reveal>
+      <div class="compare__col">
+        <p class="eyebrow">Travelling independently</p>
+        <p class="compare__h">International visitors may be unfamiliar with:</p>
+        <ul data-stagger>
+          <li>New Zealand's road rules and driving conditions</li>
+          <li>Driving on the left-hand side of the road</li>
+          <li>Winding alpine highways</li>
+          <li>Remote rural destinations</li>
+          <li>Long travel distances</li>
+          <li>Rapidly changing weather conditions</li>
+          <li>Snow and ice hazards</li>
+          <li>Language and communication barriers</li>
+          <li>Complex travel logistics</li>
+        </ul>
+      </div>
+      <div class="compare__col">
+        <p class="eyebrow">Travelling with NZEE</p>
+        <p class="compare__h">Our guests benefit from:</p>
+        <ul data-stagger>
+          {%- for b in ['Private and personalised executive transportation','Enhanced safety and security arrangements','Complete itinerary flexibility','Exceptional comfort and convenience','Professional local expertise','Privacy and discretion','Dedicated personal assistance','Freedom from conventional tour buses and shared shuttles','Freedom from the responsibilities of self-driving','Seamless coordination of your travel arrangements'] %}
+          <li>{{ m.icon('check') }}{{ b }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ m.statement('We remove much of the stress and responsibility associated with independent travel, allowing you to focus entirely on enjoying your New Zealand experience.') }}
+
+<section class="sec sec--light">
+  <div class="container">
+    {{ m.head('02', 'What We Protect', 'The things that <em>matter most.</em>', 'Everything we do is measured against the value of five things: your time, your safety, your privacy, your comfort and your overall experience.') }}
+    {{ m.itemgrid([
+      {'icon':'clock','t':'Your time','d':'No queues, no waiting for shuttles, no wrong turns. Every hour is yours to enjoy.'},
+      {'icon':'shield','t':'Your safety','d':'Risk-aware planning, professional drivers and continuous monitoring of conditions.'},
+      {'icon':'lock','t':'Your privacy','d':'Private vehicles, discreet personnel and confidential handling of your information.'},
+      {'icon':'lodge','t':'Your comfort','d':'Premium vehicles, considered pacing and every need anticipated.'},
+      {'icon':'star','t':'Your experience','d':'Local expertise that turns a beautiful trip into an unforgettable one.'}
+    ], 3) }}
+  </div>
+</section>
+
+{{ m.split('road-lake-winding', 'On the road', 'Alpine highways, <em>expertly driven.</em>',
+ '<p>Some of the South Island\'s most spectacular roads are also its most demanding: single-lane bridges, steep alpine passes, gravel shoulders and sudden weather changes, all driven on the left.</p><p>Travelling with an experienced professional driver means you watch the scenery while we watch the road.</p>', cta=('/services/executive-transportation/','Executive Transportation')) }}
+
+{{ m.filmstrip(['road-lake-winding', 'castle-hill', 'pukaki-golden', 'tussock', 'glacier-river', 'canterbury-lake'], 'Plates · Field Journal', 'Distances that <em>deserve</em> respect.') }}
+
+{{ m.cta_band() }}
+{% endblock %}

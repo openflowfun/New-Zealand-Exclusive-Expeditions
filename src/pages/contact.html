@@ -1,0 +1,62 @@
+{# {"slug": "contact", "section": "contact", "title": "Contact Us", "description": "Contact New Zealand Exclusive Expeditions in Christchurch for private guest enquiries, travel agency partnerships and general questions."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Contact Us', 'We are <em>at your service.</em>', 'Based in Christchurch and operating throughout New Zealand\'s South Island. Every message is answered personally and in confidence.', img='christchurch-harbour') }}
+
+<section class="sec">
+  <div class="container">
+    <div class="cgrid" data-stagger>
+      <article class="ccard">{{ m.icon('star') }}<h3>Private Guests</h3><p>Planning a South Island journey for yourself, your family or your executive team.</p><a class="link-arrow" href="/private-enquiries/">Private enquiry</a></article>
+      <article class="ccard">{{ m.icon('handshake') }}<h3>Travel Partners</h3><p>International agencies, advisors, family offices and concierge companies.</p><a class="link-arrow" href="/partnerships/#partner-enquiry">Partner enquiry</a></article>
+      <article class="ccard">{{ m.icon('chat') }}<h3>General Enquiries</h3><p>Questions about our services, media enquiries or anything else.</p><a class="link-arrow" href="#contact-form">Send a message</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--enquire" id="contact-form">
+  <div class="enquire__bg" data-parallax="0.12">{{ img('christchurch-pier', alt='') | safe }}</div>
+  <div class="enquire__shade"></div>
+  <div class="container enquire">
+    <div class="enquire__info">
+      <p class="eyebrow" data-reveal>Contact Details</p>
+      <h2 class="display display--md" data-split style="margin-top:1.4rem">Christchurch, <em>New Zealand.</em></h2>
+      <ul class="contact-list" data-stagger style="margin-top:2.4rem">
+        <li>{{ m.icon('pin') }}<span>{{ site.city }}, South Island, New Zealand</span></li>
+        <li>{{ m.icon('mail') }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>{{ m.icon('phone') }}<a href="tel:{{ site.phone_href }}">{{ site.phone }}</a></li>
+        <li>{{ m.icon('whatsapp') }}<a href="{{ site.social.whatsapp }}">WhatsApp</a></li>
+        <li>{{ m.icon('wechat') }}<button type="button" class="linkish" data-wechat>WeChat: {{ site.wechat }}</button></li>
+        <li>{{ m.icon('clock') }}<span>Enquiries answered within one business day (NZT, GMT+12/13)</span></li>
+      </ul>
+    </div>
+    <form class="form" data-form="contact" novalidate data-reveal>
+      <p class="form__title">Send a Message</p>
+      <input type="hidden" name="formType" value="General contact">
+      <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fgrid">
+        {{ m.field('fullName', 'Full name', required=true, auto='name') }}
+        {{ m.field('email', 'Email address', type='email', required=true, auto='email') }}
+        {{ m.field('phone', 'Contact number', type='tel', auto='tel') }}
+        {{ m.field('topic', 'Subject', type='select', required=true, opts=['General enquiry','Private travel','Travel agency partnership','Security & protection','Media','Other']) }}
+        {{ m.field('message', 'Your message', type='textarea', required=true, full=true) }}
+      </div>
+      <div class="turnstile" data-turnstile></div>
+      <label class="consent-check"><input type="checkbox" name="privacyConsent" value="yes" required> <span>I agree to my information being used to respond, in line with the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
+      <div class="form__foot"><button class="btn btn--gold" type="submit"><span>Send Message</span>{{ m.icon('arrow') }}</button></div>
+      <div class="form__status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container twocol">
+    <div>{{ m.head('', 'Good to know', 'Before you <em>get in touch.</em>') }}</div>
+    <div class="prose" data-reveal>
+      <p>We do not publish fixed prices: every service is individually tailored and quoted according to your specific requirements.</p>
+      <p>For urgent matters during an active journey, please contact your dedicated NZEE representative directly.</p>
+      <p>Have a question first? Our <a class="link-arrow" href="/faq/">Frequently Asked Questions</a> may help.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

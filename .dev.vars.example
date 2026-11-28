@@ -1,0 +1,5 @@
+RESEND_API_KEY=re_xxxxxxxxx
+ENQUIRY_TO=concierge@nzee.co.nz
+ENQUIRY_FROM=NZEE Website <enquiries@nzee.co.nz>
+SEND_AUTOREPLY=true
+# TURNSTILE_SECRET=0x...

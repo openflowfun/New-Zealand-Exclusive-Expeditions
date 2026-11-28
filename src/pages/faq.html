@@ -1,0 +1,28 @@
+{# {"slug": "faq", "key": "faq", "section": "faq", "title": "Frequently Asked Questions", "description": "Answers to common questions about NZEE's luxury transportation, security, concierge and destination management services in New Zealand's South Island."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block content %}
+{{ m.page_hero('Frequently Asked Questions', 'Questions, <em>answered.</em>', 'If you cannot find what you are looking for, our team is always happy to help.', img='canterbury-lake') }}
+<section class="sec">
+  <div class="container twocol">
+    <aside class="sticky-col">
+      <p class="eyebrow" data-reveal>Still have a question?</p>
+      <p class="lead" data-reveal style="margin:1.2rem 0 2rem">Speak with us directly, in confidence.</p>
+      <div data-reveal>{{ m.btn('/contact/', 'Contact Us', 'gold') }}</div>
+    </aside>
+    <div>
+      {%- for grp in faq %}
+      <div class="faq-group" data-reveal>
+        <h2>{{ grp.group }}</h2>
+        <div class="acc">
+          {%- for x in grp['items'] %}
+          <details><summary>{{ x.q }}{{ m.icon('plus') }}</summary><div class="acc__body"><div>{{ x.a | safe }}</div></div></details>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{{ m.cta_band() }}
+{% endblock %}

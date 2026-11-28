@@ -1,0 +1,327 @@
+{
+ "hero-aoraki-dusk": {
+  "id": "3Fb62qS4fS0",
+  "cdn": "photo-1619630110059-13c4617ca2be",
+  "alt": "Aoraki / Mount Cook at alpenglow"
+ },
+ "aoraki-sunset-lake": {
+  "id": "enuCEimS1p4",
+  "cdn": "photo-1617571736695-5127086fb2af",
+  "alt": "Aoraki / Mount Cook above Lake Pukaki at sunset"
+ },
+ "aoraki-peak": {
+  "id": "PWY3T7abbGs",
+  "cdn": "photo-1683713193512-e8f0d36febd1",
+  "alt": "Snow-covered Aoraki / Mount Cook"
+ },
+ "road-pukaki": {
+  "id": "_ppNLsFClu8",
+  "cdn": "photo-1574901274984-073e9987ba0a",
+  "alt": "The road to Aoraki along Lake Pukaki"
+ },
+ "road-aoraki": {
+  "id": "pXR7EX0Do8w",
+  "cdn": "photo-1703166108321-7b6806a3675d",
+  "alt": "Highway beside Lake Pukaki towards Aoraki"
+ },
+ "road-lake-winding": {
+  "id": "cORSqDUhjqc",
+  "cdn": "photo-1747973624423-eecd3bf61c14",
+  "alt": "A winding road along an alpine lake"
+ },
+ "highcountry-road": {
+  "id": "Ryy4T6dLD_0",
+  "cdn": "photo-1703999623074-e0f26d252dd8",
+  "alt": "A winding road through the Canterbury high country"
+ },
+ "tussock": {
+  "id": "QmcgawaeKas",
+  "cdn": "photo-1503308617328-58c7a3027e8b",
+  "alt": "Golden tussock in the Canterbury high country"
+ },
+ "castle-hill": {
+  "id": "WhRoMYKJ3YI",
+  "cdn": "photo-1503179502633-6a2cfd6797f8",
+  "alt": "Limestone boulders at Castle Hill, Canterbury"
+ },
+ "alps-mist": {
+  "id": "pV4QnzUOIgs",
+  "cdn": "photo-1503180036370-373c16943ae6",
+  "alt": "Mist over the Southern Alps"
+ },
+ "canterbury-lake": {
+  "id": "RB8kQpWvkL4",
+  "cdn": "photo-1719031956975-1820732aa9cc",
+  "alt": "Alpine lake in Canterbury"
+ },
+ "pukaki-golden": {
+  "id": "_IAm2BGa07Y",
+  "cdn": "photo-1747658087457-bdb43da391bb",
+  "alt": "Golden light over Lake Pukaki"
+ },
+ "tekapo-church-lupins": {
+  "id": "v2lJbPVMqr8",
+  "cdn": "photo-1501884742805-c94fc1d8985b",
+  "alt": "Church of the Good Shepherd with lupins at dusk"
+ },
+ "tekapo-church": {
+  "id": "GWoibPcJPF8",
+  "cdn": "photo-1655476291901-b26dbd136cde",
+  "alt": "Church of the Good Shepherd, Lake Tekapo"
+ },
+ "tekapo-milkyway": {
+  "id": "er89zhSqhn0",
+  "cdn": "photo-1736231182175-c3202ce807c0",
+  "alt": "The Milky Way over the Mackenzie dark sky reserve"
+ },
+ "christchurch-avon": {
+  "id": "yRT-X-NeIEk",
+  "cdn": "photo-1634348415060-35ebc9b3bd31",
+  "alt": "The Avon River, Christchurch"
+ },
+ "christchurch-harbour": {
+  "id": "nb2QV6GUC4o",
+  "cdn": "photo-1726694946913-14d8f80faa7e",
+  "alt": "Lyttelton Harbour from the Port Hills"
+ },
+ "christchurch-tram": {
+  "id": "IVFyNRxmdBw",
+  "cdn": "photo-1634348404045-080e3c3aabea",
+  "alt": "Heritage tram, Christchurch"
+ },
+ "christchurch-pier": {
+  "id": "s23qQ0VPJw4",
+  "cdn": "photo-1581148858337-26db6ac698c7",
+  "alt": "New Brighton Pier at dusk"
+ },
+ "christchurch-autumn": {
+  "id": "mwN_lc-hw30",
+  "cdn": "photo-1704540809970-7e666fde2efd",
+  "alt": "Autumn trees in Christchurch"
+ },
+ "queenstown-dusk": {
+  "id": "6EXdJNbjxV0",
+  "cdn": "photo-1530656131887-4765f003e900",
+  "alt": "Queenstown and Lake Wakatipu at dusk"
+ },
+ "queenstown-town": {
+  "id": "mgook43bEVw",
+  "cdn": "photo-1774527973344-79274a802c21",
+  "alt": "Queenstown beneath snow-capped peaks"
+ },
+ "queenstown-remarkables": {
+  "id": "k6ngIyjAfd8",
+  "cdn": "photo-1591860462446-5a579886f56b",
+  "alt": "The Remarkables above Lake Wakatipu"
+ },
+ "shotover-jet": {
+  "id": "9EBtZoDCaLc",
+  "cdn": "photo-1672563724673-23d7eaa82145",
+  "alt": "Jet boating in the Shotover canyon"
+ },
+ "milford-mitre": {
+  "id": "sRQ0MJsWXvE",
+  "cdn": "photo-1466446105453-d151af699ac7",
+  "alt": "Mitre Peak reflected in Milford Sound"
+ },
+ "milford-sound": {
+  "id": "XxDoizZ5E0g",
+  "cdn": "photo-1685059269737-25d9b7cef218",
+  "alt": "Milford Sound, Fiordland"
+ },
+ "milford-falls": {
+  "id": "o_GC8-K00dI",
+  "cdn": "photo-1775152052849-69b198c54e3c",
+  "alt": "Waterfall in Milford Sound"
+ },
+ "wanaka-tree": {
+  "id": "KonWFWUaAuk",
+  "cdn": "photo-1494500764479-0c8f2919a3d8",
+  "alt": "The Wānaka tree at twilight"
+ },
+ "wanaka-roys": {
+  "id": "ENVJaxCGswo",
+  "cdn": "photo-1575699508718-e8593ddc664a",
+  "alt": "Lake Wānaka from the ridge"
+ },
+ "kaikoura-coast": {
+  "id": "v4NNY7IMAas",
+  "cdn": "photo-1718398892729-2fbb9a8725ee",
+  "alt": "The Kaikōura coastline"
+ },
+ "kaikoura-seal": {
+  "id": "JUK2zPwwvJ8",
+  "cdn": "photo-1563479147578-1b7f568bbef0",
+  "alt": "A New Zealand fur seal, Kaikōura"
+ },
+ "kaikoura-dolphins": {
+  "id": "g4hcV7BymtQ",
+  "cdn": "photo-1624640956287-fb66502f52fa",
+  "alt": "Dolphins off the Kaikōura coast"
+ },
+ "glacier-valley": {
+  "id": "mWOmdIUhFkU",
+  "cdn": "photo-1468571452166-b089f160f1c4",
+  "alt": "Franz Josef glacier valley"
+ },
+ "glacier-ice": {
+  "id": "QqRHhYkk-A4",
+  "cdn": "photo-1502751387344-22266f5bc3c9",
+  "alt": "Glacier ice, West Coast"
+ },
+ "glacier-river": {
+  "id": "JLNKcdkn54U",
+  "cdn": "photo-1611216647300-e988a638ce73",
+  "alt": "Glacier valley and river, West Coast"
+ },
+ "vineyard": {
+  "id": "X4DNeepJnAQ",
+  "cdn": "photo-1565414196877-3143aa45890c",
+  "alt": "Vineyard in autumn colour"
+ },
+ "vineyard-rows": {
+  "id": "mr_3iog-Ar0",
+  "cdn": "photo-1545309452-c2504b6c7706",
+  "alt": "Vineyard rows, New Zealand"
+ },
+ "ski-sunset": {
+  "id": "gZif5_2LKKY",
+  "cdn": "photo-1725226366725-95cfa685289c",
+  "alt": "Ski field at sunset"
+ },
+ "ski-plane": {
+  "id": "MFUYZCPUGzo",
+  "cdn": "photo-1529554701312-1fa10a030c4c",
+  "alt": "Ski plane on an alpine glacier"
+ },
+ "above-clouds": {
+  "id": "uKYqtJ1hCkA",
+  "cdn": "photo-1626338355308-124d9c727cfb",
+  "alt": "Above the clouds in the Southern Alps"
+ },
+ "heli-snow": {
+  "id": "ib0t-YBaqtc",
+  "cdn": "photo-1626170610049-88eddaea7a44",
+  "alt": "Helicopter landed on alpine snow"
+ },
+ "heli-cockpit": {
+  "id": "v9xBWwNkOt0",
+  "cdn": "photo-1698461684034-616edc9408b0",
+  "alt": "Flying over the Southern Alps"
+ },
+ "peaks-snow": {
+  "id": "T-FSAK4Bv9c",
+  "cdn": "photo-1541753236788-b0ac1fc5009d",
+  "alt": "Snow-capped peaks of the Southern Alps"
+ },
+ "rr-black-road": {
+  "id": "cW1iofy4YOA",
+  "cdn": "photo-1660278782070-d51c7599b8dd",
+  "alt": "Black luxury SUV on the road"
+ },
+ "suv-mountains": {
+  "id": "i1KlxPP_p54",
+  "cdn": "photo-1747324660326-0864079a32e8",
+  "alt": "Black luxury SUV beneath mountains"
+ },
+ "rr-interior": {
+  "id": "Hzch5sPkPkE",
+  "cdn": "photo-1558601223-cfb65bde6154",
+  "alt": "Luxury SUV interior"
+ },
+ "rr-grille": {
+  "id": "cfhkCISYVkg",
+  "cdn": "photo-1541635768073-b3c66030a479",
+  "alt": "Luxury SUV detail"
+ },
+ "rolls-grille": {
+  "id": "cqA78sqJd-I",
+  "cdn": "photo-1671572123703-9ba651605729",
+  "alt": "Luxury saloon at dusk"
+ },
+ "sclass-interior": {
+  "id": "iteRe1HNkfc",
+  "cdn": "photo-1780296269553-84ec2dd53065",
+  "alt": "Executive saloon interior"
+ },
+ "interior-detail": {
+  "id": "sbPQrjWuWtA",
+  "cdn": "photo-1780296269515-0c8c068d0767",
+  "alt": "Executive saloon interior detail"
+ },
+ "jet-car": {
+  "id": "xGBGYBckZcE",
+  "cdn": "photo-1616620418653-c2f1603f507d",
+  "alt": "Private jet with executive car on the tarmac"
+ },
+ "merc-black": {
+  "id": "-J3tzK3FPxQ",
+  "cdn": "photo-1764089859662-7b4773dff85b",
+  "alt": "Black executive saloon"
+ },
+ "jet-cabin": {
+  "id": "lU1pEjWZzXg",
+  "cdn": "photo-1768346564210-f382cdf18375",
+  "alt": "Private jet cabin"
+ },
+ "jet-snow": {
+  "id": "9vX30eYsBdc",
+  "cdn": "photo-1770334618960-d246fc142297",
+  "alt": "Private jet beneath snowy mountains"
+ },
+ "jet-sunset": {
+  "id": "I4qwB6HhQu4",
+  "cdn": "photo-1619985631958-d44cea12acfc",
+  "alt": "Private jet at sunset"
+ },
+ "security-coat": {
+  "id": "7_shM1DZMP8",
+  "cdn": "photo-1631298107395-911bc0bfde76",
+  "alt": "A discreet professional beside an executive car"
+ },
+ "security-night": {
+  "id": "2U8Qer4w8Q4",
+  "cdn": "photo-1692452781019-3e91c38c3f38",
+  "alt": "Executive car at night"
+ },
+ "security-bw": {
+  "id": "z5otvlUpYps",
+  "cdn": "photo-1772811583348-f23cd1a9fe5b",
+  "alt": "Professional beside an executive vehicle"
+ },
+ "dining-waterfront": {
+  "id": "YYZU0Lo1uXE",
+  "cdn": "photo-1559339352-11d035aa65de",
+  "alt": "Waterfront restaurant at dusk"
+ },
+ "dining-plate": {
+  "id": "N_Y88TWmGwA",
+  "cdn": "photo-1414235077428-338989a2e8c0",
+  "alt": "Fine dining"
+ },
+ "dining-table": {
+  "id": "BCkLxilDvJU",
+  "cdn": "photo-1484156818044-c040038b0719",
+  "alt": "A private dining table"
+ },
+ "lodge-window": {
+  "id": "OI9mhaYCzK4",
+  "cdn": "photo-1780607766505-7ca61ec61f01",
+  "alt": "Mountain view from a luxury lodge"
+ },
+ "lodge-snow": {
+  "id": "zC8od7fD0Q4",
+  "cdn": "photo-1781458366690-2e95ce1bd818",
+  "alt": "Alpine lodge beneath snowy peaks"
+ },
+ "suite": {
+  "id": "IZ8akRW_5BY",
+  "cdn": "photo-1761039265583-9489b4246454",
+  "alt": "Luxury suite"
+ },
+ "golf-remarkables": {
+  "id": "pDqAkxXZzvk",
+  "cdn": "photo-1715761920143-23ec33f378d8",
+  "alt": "Golf beneath The Remarkables, Queenstown"
+ }
+}

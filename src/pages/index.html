@@ -1,0 +1,352 @@
+{# {"slug": "", "key": "home", "title": "New Zealand Exclusive Expeditions | Luxury Executive Travel, Security & Concierge, South Island NZ", "description": "Experience New Zealand without compromise. Luxury executive transportation, discreet personal protection, bespoke destination management and VIP concierge throughout New Zealand's South Island."} #}
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block preload %}{% endblock %}
+{% block content %}
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" data-hero>
+  {%- set reel = [('alpine-drive', 0, 'The Private Road', 'Southern Alps'), ('aoraki-valley', 3, 'Aoraki / Mount Cook', 'Canterbury'), ('milford', 5, 'Piopiotahi · Milford Sound', 'Fiordland')] %}
+  <div class="hero__media" data-reel>
+    <img class="hero__poster" src="{{ ph('road-aoraki', 2400) }}" alt="" aria-hidden="true" fetchpriority="high">
+    <video class="hero__v is-on" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero__v" muted playsinline preload="auto" aria-hidden="true"></video>
+    <script type="application/json" data-reel-data>[{% for k, st, t, r in reel %}{"tiers": {{ vid_tiers(k) | tojson }}, "start": {{ st }}, "title": {{ t | tojson }}, "region": {{ r | tojson }}}{{ ',' if not loop.last }}{% endfor %}]</script>
+    <div class="hero__wipe" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="hero__shade"></div>
+  <button type="button" class="hero__cue" data-hero-cue aria-label="Reveal introduction"><span>Scroll</span><i></i></button>
+  <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="hero__edition" aria-hidden="true" data-hero-in>Issue I &nbsp;—&nbsp; MMXXVI &nbsp;—&nbsp; Te Waipounamu</p>
+  <div class="container hero__inner">
+    <p class="eyebrow hero__eyebrow" data-hero-in>Christchurch &nbsp;·&nbsp; South Island &nbsp;·&nbsp; New Zealand</p>
+    <h1 class="hero__title" data-hero-title>
+      <span class="line"><span>Experience New Zealand</span></span>
+      <span class="line"><span><em>Without Compromise.</em></span></span>
+    </h1>
+    <p class="hero__sub" data-hero-in>Luxury Executive Transportation. <span>Discreet Protection.</span> Exceptional Experiences.</p>
+    <p class="hero__intro" data-hero-in>Discover New Zealand's extraordinary South Island through an exclusive travel experience defined by exceptional comfort, personalised service, absolute discretion and an unwavering commitment to your safety and security.</p>
+    <div class="btn-row hero__ctas" data-hero-in>
+      {{ m.btn('#services', 'Discover Our Services', 'ghost') }}
+      {{ m.btn('/private-enquiries/', 'Arrange Your Private Expedition', 'gold') }}
+      {{ m.btn('/partnerships/', 'Partner With Us', 'line') }}
+    </div>
+  </div>
+  <div class="hero__bar container" data-hero-in>
+    <div class="reel" data-reel-ui>
+      <p class="reel__cap"><span class="reel__n" data-reel-n>01</span><span class="reel__t" data-reel-t>Aoraki / Mount Cook</span><span class="reel__r" data-reel-r>Canterbury</span></p>
+      <div class="reel__segs" role="tablist" aria-label="Film scenes">
+        {%- for k, st, t, r in reel %}
+        <button type="button" class="reel__seg" role="tab" aria-label="Scene {{ loop.index }}: {{ t }}" data-reel-go="{{ loop.index0 }}"><i></i></button>
+        {%- endfor %}
+      </div>
+      <p class="reel__q" data-reel-q aria-hidden="true">4K</p>
+    </div>
+    <a class="hero__scroll" href="#philosophy"><span>Scroll to discover</span><i></i></a>
+    <span class="hero__coord">43.5321° S &nbsp; 172.6362° E</span>
+  </div>
+</section>
+
+<!-- ===================== 01 PHILOSOPHY ===================== -->
+<section class="sec intro" id="philosophy">
+  <div class="container intro__grid">
+    <div>
+      <p class="shead__meta" data-reveal><span class="shead__num">01</span><span class="eyebrow">The Company &amp; Our Philosophy</span></p>
+      <h2 class="display display--md" data-split>The South Island keeps | its finest moments <em>quietly.</em></h2>
+    </div>
+    <div class="intro__copy" data-reveal data-delay=".15">
+      <p class="lead">New Zealand Exclusive Expeditions is far more than executive transportation. We are an integrated luxury travel, hospitality, security and destination management company, and your dedicated representative on the ground.</p>
+      <p>Unlike conventional tourism companies, we do not sell packages. You design your journey with your preferred international travel advisor; we coordinate and execute every arrangement once you arrive, so you can experience New Zealand in exceptional comfort, privacy and confidence, without self-driving, unfamiliar roads or complex logistics.</p>
+      {{ m.btn('/about/', 'Our Story & Philosophy', 'line') }}
+    </div>
+  </div>
+</section>
+
+<!-- Aperture: emblem-shaped window that opens to the full landscape -->
+<section class="aperture" data-aperture aria-label="Aoraki / Mount Cook">
+  <div class="aperture__stage">
+    <div class="aperture__img">{{ img('aoraki-sunset-lake', alt='Aoraki / Mount Cook above Lake Pukaki at sunset') | safe }}</div>
+    <svg class="aperture__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90"/><defs><path id="apc" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#apc">AORAKI · 3,724 M · TE WAIPOUNAMU · 43.59° S 170.14° E · </textPath></text></svg>
+    <div class="aperture__text">
+      <p class="eyebrow">Our promise</p>
+      <p class="aperture__big">Luxury. Exclusivity. Trust.<br>Security. Professionalism. Privacy.<br><em>Exceptional Service.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- Big word + field dossier -->
+<section class="dossier" data-dossier aria-label="Field notes from the South Island">
+  <p class="dossier__kicker" data-reveal><span>Te Waipounamu</span> &nbsp;·&nbsp; New Zealand</p>
+  <h2 class="bigword" data-bigword style="--bw:url('{{ ph('road-aoraki', 2400) }}')"><span>South</span> <span>Island</span></h2>
+  <p class="dossier__caption" data-reveal>Thirteen regions. Five languages. One trusted partner on the ground.</p>
+  {%- set cards = [
+    ('tekapo-church-lupins','Lake Tekapo','44.00° S · 170.48° E','-6deg','8%','10%', 0.25),
+    ('milford-mitre','Milford Sound','44.67° S · 167.93° E','5deg','74%','4%', 0.45),
+    ('christchurch-avon','Christchurch','43.53° S · 172.64° E','4deg','4%','62%', 0.6),
+    ('heli-snow','Southern Alps','43.50° S · 170.50° E','-4deg','78%','58%', 0.3),
+    ('queenstown-dusk','Queenstown','45.03° S · 168.66° E','-2deg','40%','74%', 0.5)
+  ] %}
+  {%- for c in cards %}
+  <figure class="polaroid" data-speed="{{ c[6] }}" style="--r:{{ c[3] }};left:{{ c[4] }};top:{{ c[5] }}">
+    {{ img(c[0], sizes='300px') | safe }}
+    <figcaption><b>{{ c[1] }}</b><span>{{ c[2] }}</span></figcaption>
+    <span class="polaroid__stamp" aria-hidden="true">NZEE · FIELD NOTES</span>
+  </figure>
+  {%- endfor %}
+</section>
+
+<!-- ===================== 02–06 SERVICES (carousel) ===================== -->
+<section class="sec svc" id="services" data-carousel aria-roledescription="carousel" aria-label="Our services">
+  <div class="container svc__head">
+    <div>
+      <p class="shead__meta" data-reveal><span class="shead__num">02 — 06</span><span class="eyebrow">Our Services</span></p>
+      <h2 class="h2" data-split>Six disciplines. <em>One dedicated partner.</em></h2>
+    </div>
+    <div class="svc__ctrl" data-reveal>
+      <p class="svc__count"><b data-car-now>01</b><span>of</span><span data-car-total>06</span></p>
+      <div class="svc__btns">
+        <button type="button" class="round" data-car-prev aria-label="Previous service">{{ m.icon('arrow') }}</button>
+        <button type="button" class="round" data-car-next aria-label="Next service">{{ m.icon('arrow') }}</button>
+      </div>
+    </div>
+  </div>
+  {%- set svc = [
+    ('road-aoraki','02','Luxury Executive Transportation','Your vehicle, <em>chosen for you.</em>','Private luxury executive transportation throughout the South Island, with premium vehicles individually selected for your preferences, passenger numbers, luggage and itinerary. Never a predetermined fleet.',['Private &amp; VIP airport arrivals and departures','Multi-day South Island expeditions','Corporate, golf, skiing &amp; event transportation','Range Rover, Mercedes-Benz, BMW, Audi &amp; other marques'],'executive-transportation'),
+    ('security-coat','03','Security &amp; Personal Protection','Protection you will <em>barely notice.</em>','Professional safety considerations, risk awareness and discreet protection arrangements, integrated quietly into your luxury travel experience: reassuring, never conspicuous.',['VIP, executive &amp; family protection','Pre-travel risk, route &amp; destination assessments','Monitoring of road and weather conditions','Emergency response coordination'],'security-personal-protection'),
+    ('tekapo-church-lupins','04','Bespoke Travel &amp; Destination Management','Your itinerary. <em>Our execution.</em>','Plan your journey with your trusted international advisor. We become your dedicated local representative, coordinating and executing every agreed arrangement, with no fixed packages and no group schedules.',['Pre-arrival itinerary coordination','Daily travel management &amp; real-time adjustments','Accommodation, dining &amp; activity coordination','Direct communication with your travel advisor'],'bespoke-travel-management'),
+    ('dining-waterfront','05','VIP Concierge &amp; Lifestyle','Every request, <em>quietly fulfilled.</em>','Personalised concierge assistance tailored to your lifestyle, preferences and expectations, from a table at the region\'s finest restaurant to a helicopter waiting at first light.',['Luxury accommodation, fine &amp; private dining','Helicopter charters &amp; private aviation','Golf, skiing, alpine &amp; winery experiences','Corporate hospitality, events &amp; celebrations'],'vip-concierge'),
+    ('christchurch-tram','06a','Language &amp; Cultural Assistance','Understood, <em>everywhere.</em>','Professional interpreters, translators and multilingual personnel in Mandarin, Cantonese, Hindi and other languages, with care for cultural customs, religious practices and dietary requirements.',['Interpreters &amp; translators','Multilingual personnel throughout your journey','Cultural &amp; religious customs respected','Dietary &amp; family preferences accommodated'],'language-cultural-assistance'),
+    ('lodge-window','06','Dedicated On-Location Guest Support','Someone beside you, <em>throughout.</em>','A dedicated representative may accompany you for your entire South Island journey, where appropriate staying at the same hotels, lodges or resorts, so help is always moments away.',['Continuity from arrival to departure','Itinerary changes &amp; reservations handled','Help with the unexpected, calmly','24-hour support arrangements available'],'on-location-guest-support')
+  ] %}
+  <div class="svc__track" data-car-track>
+    {%- for s in svc %}
+    <article class="svc__slide{% if loop.first %} is-active{% endif %}" data-slide aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}">
+      <div class="svc__media">{{ img(s[0], sizes='(max-width:1080px) 100vw, 60vw') | safe }}<span class="svc__num" aria-hidden="true">{{ '%02d' % loop.index }}</span></div>
+      <div class="svc__body">
+        <p class="eyebrow">{{ s[2] | safe }}</p>
+        <h3 class="h3">{{ s[3] | safe }}</h3>
+        <p class="svc__desc">{{ s[4] | safe }}</p>
+        <ul class="ticks">{% for t in s[5] %}<li>{{ t | safe }}</li>{% endfor %}</ul>
+        {{ m.btn('/services/' ~ s[6] ~ '/', 'Discover the service', 'line') }}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  <div class="container"><div class="svc__bar" aria-hidden="true"><i data-car-bar></i></div>
+    <ol class="svc__tabs" role="tablist">
+      {%- for s in svc %}<li><button type="button" role="tab" data-car-go="{{ loop.index0 }}"{% if loop.first %} aria-selected="true"{% endif %}>{{ s[2] | safe }}</button></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== WHY: drag to compare ===================== -->
+<section class="sec why" id="why">
+  <div class="container">
+    {{ m.head('', 'Why Choose NZEE', 'Drive it yourself, <em>or simply arrive.</em>', 'Left-hand traffic, winding alpine highways, rapidly changing weather, snow and ice, long distances and unfamiliar logistics. Drag to see the difference.') }}
+    <div class="compare2" data-compare>
+      <div class="compare2__img compare2__img--a">{{ img('highcountry-road', alt='A winding road through the Canterbury high country') | safe }}
+        <div class="compare2__label compare2__label--a"><p class="eyebrow">Travelling independently</p><ul><li>Left-hand driving</li><li>Winding alpine highways</li><li>Snow, ice &amp; rapid weather change</li><li>Long distances, remote roads</li><li>Language barriers &amp; complex logistics</li></ul></div>
+      </div>
+      <div class="compare2__img compare2__img--b" data-compare-top>{{ img('sclass-interior', alt='The calm interior of an executive saloon') | safe }}
+        <div class="compare2__label compare2__label--b"><p class="eyebrow">Travelling with NZEE</p><ul><li>Private executive transportation</li><li>Enhanced safety &amp; security</li><li>Complete itinerary flexibility</li><li>Privacy, discretion &amp; local expertise</li><li>One dedicated point of contact</li></ul></div>
+      </div>
+      <div class="compare2__handle" data-compare-handle aria-hidden="true"><span>{{ m.icon('arrow') }}{{ m.icon('arrow') }}</span></div>
+      <input class="compare2__range" type="range" min="0" max="100" value="50" aria-label="Compare travelling independently with travelling with NZEE" data-compare-range>
+    </div>
+    <div style="margin-top:2.4rem" data-reveal>{{ m.btn('/why-nzee/', 'Why travel with NZEE', 'line') }}</div>
+  </div>
+</section>
+
+<!-- ===================== 07 JOURNEYS (regions) ===================== -->
+<section class="journeys" id="journeys">
+  <div class="container journeys__head">
+    <p class="shead__meta" data-reveal><span class="shead__num">07</span><span class="eyebrow">South Island Luxury Experiences</span></p>
+    <h2 class="display display--md" data-split>Six regions. <em>Endless</em> ways to see them.</h2>
+  </div>
+  {%- set regions = [
+    ('highcountry-road','Canterbury','Where every journey begins.',[('City','Christchurch · Lyttelton · Akaroa'),('High Country','Castle Hill · Arthur\'s Pass · Hanmer Springs')]),
+    ('aoraki-sunset-lake','Aoraki Mackenzie','Beneath the cloud piercer.',[('Alpine','Aoraki / Mount Cook · Hooker Valley · Tasman Glacier'),('Lakes &amp; Skies','Lake Pukaki · Lake Tekapo · Dark Sky Reserve')]),
+    ('queenstown-dusk','Southern Lakes','Alpine lakes, refined.',[('Lakes','Queenstown · Wānaka · Glenorchy'),('Wine Country','Arrowtown · Gibbston · Central Otago')]),
+    ('milford-mitre','Fiordland','Where the mountains meet the sea.',[('Sounds','Milford Sound · Doubtful Sound'),('Gateway','Te Anau · Fiordland National Park')]),
+    ('glacier-valley','The West Coast','Ice, rainforest and the wild Tasman.',[('Glaciers','Franz Josef · Fox'),('Coast','Punakaiki · Hokitika · Haast')]),
+    ('kaikoura-coast','Marlborough &amp; Kaikōura','Wine country and the whale coast.',[('Wine','Blenheim · Marlborough Sounds'),('Ocean','Kaikōura · Whales, dolphins &amp; seals')])
+  ] %}
+  <div class="regions">
+    {%- for r in regions %}
+    <article class="region" data-region>
+      <div class="region__img">{{ img(r[0]) | safe }}</div>
+      <div class="region__band container">
+        {%- for b in r[3] %}<p><span>{{ b[0] | safe }}</span>{{ b[1] | safe }}</p>{% endfor %}
+      </div>
+      <div class="region__foot container">
+        <p class="region__n">{{ '%02d' % loop.index }} / 06</p>
+        <h3 class="region__t">{{ r[1] | safe }}</h3>
+        <p class="region__s">{{ r[2] }}</p>
+        {{ m.btn('/south-island-experiences/', 'See the journey', 'ghost') }}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<!-- Experience pillars (pinned horizontal) -->
+<section class="sec pillars" data-hscroll id="experiences">
+  <div class="hscroll__pin">
+    <div class="container hscroll__head">
+      <p class="shead__meta"><span class="eyebrow">Curated Experiences</span></p>
+      <h2 class="h2">Eight <em>pillars</em> of the South Island.</h2>
+      <p class="pillars__count"><b data-hs-now>01</b> / 08</p>
+    </div>
+    <div class="hscroll__track" data-hscroll-track>
+      {%- set pillars = [
+        ('heli-snow','Alpine &amp; Glacier','Land where few have stood.',['Helicopter glacier landings','Private guided alpine walks','Scenic flights over Aoraki']),
+        ('jet-snow','Private Aviation','Arrive as you prefer.',['Private jet arrangements','Helicopter charter coordination','VIP airport arrivals &amp; departures']),
+        ('lodge-window','Lodges &amp; Retreats','Silence, in perfect comfort.',['Exclusive luxury lodges','Private villas &amp; retreats','Five-star hotels &amp; resorts']),
+        ('dining-waterfront','Wine &amp; Gastronomy','The table, elevated.',['Fine &amp; private dining','Exclusive winery experiences','Private chefs on request']),
+        ('golf-remarkables','Golf','Fairways beneath the peaks.',['Premium South Island courses','Tee-time reservations','Golf transportation']),
+        ('ski-sunset','Snow','Fresh lines, warm welcomes.',['Skiing &amp; snow experiences','Heli-skiing coordination','Alpine transport &amp; luggage']),
+        ('kaikoura-dolphins','Wildlife &amp; Ocean','Wild encounters, respectfully.',['Whales, dolphins &amp; fur seals','Private nature guides','Coastal &amp; marine journeys']),
+        ('tekapo-milkyway','Dark Skies','The southern sky, unveiled.',['Aoraki Mackenzie Dark Sky Reserve','Private stargazing','Night photography'])
+      ] %}
+      {%- for p in pillars %}
+      <article class="pcard">
+        <div class="pcard__img">{{ img(p[0], sizes='(max-width:720px) 85vw, 34vw') | safe }}</div>
+        <div class="pcard__body">
+          <span class="pcard__n">{{ '%02d' % loop.index }}</span>
+          <h3 class="pcard__t">{{ p[1] | safe }}</h3>
+          <p class="pcard__s">{{ p[2] }}</p>
+          <ul>{% for a in p[3] %}<li>{{ a | safe }}</li>{% endfor %}</ul>
+        </div>
+      </article>
+      {%- endfor %}
+      <div class="pcard pcard--end">
+        <p class="eyebrow">Your journey, your way</p>
+        <p class="pcard__t">Not a package. A private South Island, composed for you.</p>
+        {{ m.btn('/south-island-experiences/', 'All experiences', 'gold') }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 PARTNERSHIPS ===================== -->
+<section class="sec sec--light partners2" id="partners">
+  <div class="container partners2__grid">
+    <div class="partners2__media" data-reveal="clip">{{ img('jet-car', sizes='(max-width:1080px) 100vw, 45vw', alt='A private jet and executive car waiting on the tarmac') | safe }}</div>
+    <div>
+      <p class="shead__meta" data-reveal><span class="shead__num">08</span><span class="eyebrow">International Travel Agency Partnerships</span></p>
+      <h2 class="h2" data-split>Your preferred <em>South Island</em> operating partner.</h2>
+      <p class="lead" data-reveal>For luxury travel agencies, bespoke advisors, family offices and private concierge companies: one dedicated local representative for every guest you send to New Zealand.</p>
+      <ol class="numlist" data-stagger>
+        <li><b>Dedicated representation</b><span>A single accountable team across the South Island.</span></li>
+        <li><b>Complete service</b><span>Transport, protection, concierge, language support and itinerary execution.</span></li>
+        <li><b>Absolute confidentiality</b><span>Guest information handled with discretion at every step.</span></li>
+        <li><b>Your relationship, respected</b><span>We complement your services and never compete for your clients.</span></li>
+      </ol>
+      {{ m.btn('/partnerships/', 'Partner With Us', 'dark') }}
+    </div>
+  </div>
+  <div class="container figures" data-stagger>
+    <div><b data-count="1">1</b><span>Dedicated point of contact for you and your guests</span></div>
+    <div><b data-count="13">13</b><span>South Island destinations, Marlborough to Fiordland</span></div>
+    <div><b data-count="0">0</b><span>Fixed packages. Every journey individually tailored</span></div>
+  </div>
+</section>
+
+<!-- ===================== 09 SAFETY ===================== -->
+<section class="sec commit2" id="commitment">
+  <div class="commit2__bg" data-parallax="0.14">{{ img('security-night', alt='') | safe }}</div>
+  <div class="commit2__shade"></div>
+  <div class="container">
+    {{ m.head('09', 'Our Commitment to Safety &amp; Security', 'Confidence, <em>by design.</em>', 'Our approach is calm, considered and discreet: confidence and reassurance, never intimidation.') }}
+    <svg class="commit__path" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M0 100 L170 40 L260 78 L380 18 L520 92 L640 46 L760 84 L880 22 L1010 70 L1200 30"/></svg>
+    <ol class="commit__grid" data-stagger>
+      <li><span class="commit__icon">{{ m.icon('route') }}</span><b>Considered Planning</b><p>Pre-travel risk assessments, route and destination assessments, and travel safety planning before you arrive.</p></li>
+      <li><span class="commit__icon">{{ m.icon('weather') }}</span><b>Continuous Awareness</b><p>Road and weather conditions monitored across alpine passes and remote regions, with alternatives ready.</p></li>
+      <li><span class="commit__icon">{{ m.icon('eye-off') }}</span><b>Absolute Discretion</b><p>Discreet protection and confidential handling of every guest's identity, itinerary and information.</p></li>
+      <li><span class="commit__icon">{{ m.icon('shield') }}</span><b>Licensed &amp; Accountable</b><p>Regulated services are subject to New Zealand licensing and legal requirements, coordinated with specialist providers.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 10 ENQUIRIES & CONTACT ===================== -->
+<section class="sec sec--enquire" id="enquire">
+  <div class="enquire__bg" data-parallax="0.12">{{ img('aoraki-peak', alt='') | safe }}</div>
+  <div class="enquire__shade"></div>
+  <div class="container enquire">
+    <div class="enquire__info">
+      <p class="shead__meta" data-reveal><span class="shead__num">10</span><span class="eyebrow">Private Enquiries &amp; Contact</span></p>
+      <h2 class="display display--md" data-split>Begin with a <em>private</em> conversation.</h2>
+      <p class="lead" data-reveal>Every service is individually tailored, so we do not publish fixed packages or prices. Tell us a little about your plans and we will respond personally and in confidence.</p>
+      <ul class="contact-list" data-stagger>
+        <li>{{ m.icon('pin') }}<span>{{ site.city }}, South Island, New Zealand</span></li>
+        <li>{{ m.icon('mail') }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>{{ m.icon('phone') }}<a href="tel:{{ site.phone_href }}">{{ site.phone }}</a></li>
+        <li>{{ m.icon('whatsapp') }}<a href="{{ site.social.whatsapp }}">Message us on WhatsApp</a></li>
+      </ul>
+    </div>
+    <form class="qform" data-form="quick" novalidate data-reveal>
+      <p class="qform__title">Quick Enquiry</p>
+      <input type="hidden" name="formType" value="Quick enquiry (homepage)">
+      <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fgrid">
+        {{ m.field('fullName', 'Full name', required=true, auto='name') }}
+        {{ m.field('email', 'Email address', type='email', required=true, auto='email') }}
+        {{ m.field('country', 'Country of residence', type='select', required=true, opts=countries) }}
+        {{ m.field('travelDates', 'Preferred travel dates', placeholder='e.g. late February, 10 nights') }}
+        {{ m.field('message', 'How may we assist you?', type='textarea', full=true) }}
+      </div>
+      <div class="turnstile" data-turnstile></div>
+      <label class="consent-check"><input type="checkbox" name="privacyConsent" value="yes" required> <span>I agree to my information being used to respond to my enquiry, in line with the <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
+      <div class="form__foot">
+        <button class="btn btn--gold" type="submit"><span>Send Enquiry</span>{{ m.icon('arrow') }}</button>
+        <a class="link-arrow" href="/private-enquiries/">Full private enquiry form</a>
+      </div>
+      <div class="form__status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ teaser -->
+<section class="sec faqt">
+  <div class="container twocol">
+    <div class="sticky-col">
+      {{ m.head('', 'Questions', 'Planning with <em>us.</em>') }}
+      <div class="btn-row" data-reveal>{{ m.btn(site.social.whatsapp, 'WhatsApp', 'ghost') }}{{ m.btn('mailto:' ~ site.email, 'Email us', 'ghost') }}</div>
+    </div>
+    <div class="acc" data-reveal>
+      {%- for grp in faq %}{% for x in grp['items'] if loop.index <= 2 %}
+      <details><summary>{{ x.q }}{{ m.icon('plus') }}</summary><div class="acc__body"><div>{{ x.a | safe }}</div></div></details>
+      {%- endfor %}{% endfor %}
+      <p style="margin-top:1.6rem"><a class="link-arrow" href="/faq/">All questions</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- The Dispatch (newsletter as a sealed letter) -->
+<section class="sec dispatch" id="dispatch">
+  <div class="container dispatch__grid">
+    <div>
+      <p class="eyebrow" data-reveal>The NZEE Dispatch</p>
+      <h2 class="h2" data-split>A letter from the South Island, <em>now and then.</em></h2>
+      <p class="lead" data-reveal>Seasonal notes on lodges, snowfall, harvests and quiet places, sent rarely and never shared.</p>
+    </div>
+    <form class="letter" data-form="dispatch" novalidate data-reveal>
+      <input type="hidden" name="formType" value="Dispatch subscription">
+      <input type="hidden" name="privacyConsent" value="yes">
+      <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="letter__stamp" aria-hidden="true"><span>AOTEAROA</span><img src="/assets/img/logo-emblem.webp" alt="" width="62" height="40" loading="lazy"><span>AIR MAIL</span></div>
+      <div class="letter__postmark" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><text x="60" y="56" text-anchor="middle">CHRISTCHURCH</text><text x="60" y="74" text-anchor="middle">N.Z.</text></svg><i></i><i></i><i></i></div>
+      <p class="letter__from">From: <b>New Zealand Exclusive Expeditions</b><br>Ōtautahi Christchurch, Te Waipounamu</p>
+      <div class="fgrid">
+        {{ m.field('fullName', 'To (your name)', required=true, auto='name') }}
+        {{ m.field('email', 'Address (your email)', type='email', required=true, auto='email') }}
+      </div>
+      <p class="letter__small">By posting, you agree to receive occasional emails from NZEE. Unsubscribe any time. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+      <div class="form__foot"><button class="btn btn--gold" type="submit"><span>Seal &amp; Send</span>{{ m.icon('arrow') }}</button></div>
+      <div class="form__status" role="status" aria-live="polite"></div>
+      <span class="letter__seal" aria-hidden="true"><img src="/assets/img/logo-emblem.webp" alt="" width="62" height="40" loading="lazy"></span>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
