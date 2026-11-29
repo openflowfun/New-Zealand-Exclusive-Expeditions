@@ -216,3 +216,32 @@
 
   window.addEventListener('load', function () { ST.refresh(); });
 })();
+
+/* ------------------------------------------------------------------
+   Scroll rail: slim vertical progress on the right (desktop + mobile).
+   Fades in while scrolling, rests faintly when idle.
+   ------------------------------------------------------------------ */
+(function () {
+  var rail = document.querySelector('[data-rail]'); if (!rail) return;
+  var thumb = rail.querySelector('[data-rail-thumb]'), pct = rail.querySelector('[data-rail-pct]');
+  var track = rail.querySelector('.rail__track'), idleT = 0, last = -1, ticking = false;
+  function update() {
+    ticking = false;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var y = window.__lenis ? window.__lenis.scroll : window.scrollY;
+    var p = Math.min(1, Math.max(0, y / max));
+    if (Math.abs(p - last) < 0.0005) return;
+    last = p;
+    var th = track.clientHeight, tb = thumb.offsetHeight;
+    thumb.style.transform = 'translate3d(0,' + ((th - tb) * p).toFixed(1) + 'px,0)';
+    if (pct) pct.textContent = Math.round(p * 100);
+    rail.classList.add('is-active');
+    clearTimeout(idleT); idleT = setTimeout(function () { rail.classList.remove('is-active'); }, 1200);
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', function () { last = -1; req(); });
+  var hook = setInterval(function () { if (window.__lenis) { window.__lenis.on('scroll', req); clearInterval(hook); } }, 200);
+  setTimeout(function () { clearInterval(hook); }, 5000);
+  req();
+})();

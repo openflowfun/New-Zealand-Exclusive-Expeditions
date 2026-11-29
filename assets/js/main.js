@@ -267,7 +267,7 @@
       if (fb) { fb.preload = 'auto'; fb.classList.add('is-on'); fb.play().catch(function () {}); }
       var ui = $('[data-reel-ui]'); if (ui) ui.classList.add('is-off');
     }
-    vids.forEach(function (v) { v.addEventListener('error', function () { if (++failed >= 2) useFallback(); }); });
+    vids.forEach(function (v) { v.addEventListener('error', function () { if (++failed >= 4) useFallback(); }); });
     function caption(i, s) {
       var d = data[i];
       var swap = function () { elN.textContent = (i < 9 ? '0' : '') + (i + 1); elT.textContent = d.title; elR.textContent = d.region; if (elQ) elQ.textContent = tierLabel(s.tier); };
@@ -277,14 +277,18 @@
       } else swap();
       segs.forEach(function (b, k) { b.classList.toggle('is-done', k < i); b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', k === i); });
     }
+    var pending = -1;
     function go(i) {
       if (!vids.length) return;
       i = (i + data.length) % data.length;
-      if (i === cur) return;
+      if (i === cur || i === pending) return;
+      pending = i;
+      setTimeout(function () { if (pending === i) { pending = -1; } }, 7000); // stalled? let the next tick retry
       var first = cur < 0, nextV = first ? vids[0] : vids[1 - active], prevV = first ? null : vids[active];
-      var s = prime(nextV, i);
+      nextV.muted = true; nextV.setAttribute('muted', ''); nextV.playsInline = true;
+      var s = prime(nextV, i), done = false;
       var start = function () {
-        var p = nextV.play(); p && p.catch && p.catch(function () {});
+        if (done || pending !== i) return; done = true; pending = -1;
         nextV.classList.add('is-on'); if (prevV) prevV.classList.remove('is-on');
         if (!first && wipe && hasGSAP) window.gsap.fromTo(wipe, { xPercent: -100, opacity: 1 }, { xPercent: 100, duration: 1.5, ease: 'expo.inOut', onComplete: function () { window.gsap.set(wipe, { opacity: 0 }); } });
         if (hasGSAP) window.gsap.fromTo(nextV, { scale: 1.12 }, { scale: 1.02, duration: SCENE + 1.5, ease: 'none' });
@@ -292,13 +296,19 @@
         active = vids.indexOf(nextV); cur = i; t0 = performance.now();
         if (first) { window.__reelStart = t0; doc.dispatchEvent(new Event('reel:start')); }
         caption(i, s);
-        // pre-buffer the following scene in the idle element
+        // warm up the following scene: iOS only buffers a video once it has played
         var nx = (i + 1) % data.length, idle = vids[1 - active];
-        if (idle) { idle.preload = 'auto'; prime(idle, nx); }
+        if (idle) {
+          idle.muted = true; idle.preload = 'auto'; prime(idle, nx);
+          var warm = function () { var pp = idle.play(); if (pp && pp.then) pp.then(function () { if (idle !== vids[active]) idle.pause(); }).catch(function () {}); };
+          if (idle.readyState >= 1) warm(); else idle.addEventListener('loadedmetadata', warm, { once: true });
+        }
         reelEl.classList.add('is-live');
       };
-      if (nextV.readyState >= 3) start();
-      else { nextV.addEventListener('canplay', start, { once: true }); nextV.load && nextV.readyState === 0 && nextV.load(); }
+      nextV.addEventListener('playing', start, { once: true });
+      nextV.addEventListener('timeupdate', function tu() { if (nextV.currentTime > 0) { nextV.removeEventListener('timeupdate', tu); start(); } });
+      var p = nextV.play(); if (p && p.catch) p.catch(function () { /* retry once data arrives */ nextV.addEventListener('canplay', function () { nextV.play().catch(function () {}); }, { once: true }); });
+      if (!nextV.paused && nextV.readyState >= 3) start();
     }
     function tick(now) {
       raf = requestAnimationFrame(tick);
@@ -312,10 +322,11 @@
       visible = en[0].isIntersecting;
       if (vids[active]) { if (visible) vids[active].play().catch(function () {}); else vids[active].pause(); }
     }).observe(reelEl);
-    doc.addEventListener('visibilitychange', function () { playing = !doc.hidden; });
+    doc.addEventListener('visibilitychange', function () { playing = !doc.hidden; if (!doc.hidden && vids[active]) vids[active].play().catch(function () {}); });
     go(0); raf = requestAnimationFrame(tick);
     // if the CDN is unreachable, fall back to the bundled clip after 9s
-    setTimeout(function () { if (cur < 0) useFallback(); }, 12000);
+    // slow networks: keep the poster up and keep trying (no permanent fallback)
+    setTimeout(function () { if (cur < 0 && vids[0]) { vids[0].load(); vids[0].play().catch(function () {}); } }, 6000);
   })();
 
   /* ------------------------------------------------------------------
@@ -752,12 +763,12 @@
       var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
       ST.create({ trigger: a, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: function (self) {
         var p = self.progress, vmin = Math.min(innerWidth, innerHeight), maxR = Math.hypot(innerWidth, innerHeight) / 2 + 20;
-        var e = ease(Math.min(1, p / .7)), rr = vmin * .17 + (maxR - vmin * .17) * e;
+        var small = innerWidth <= 720, r0 = vmin * (small ? .34 : .17), e = ease(Math.min(1, p / (small ? .62 : .7))), rr = r0 + (maxR - r0) * e;
         a.style.setProperty('--ap', rr.toFixed(1) + 'px');
         a.style.setProperty('--apz', (1.25 - .25 * e).toFixed(3));
         a.style.setProperty('--apr', Math.max(0, 1 - e * 1.6).toFixed(3));
         a.style.setProperty('--apo', e.toFixed(3));
-        a.style.setProperty('--apt', Math.max(0, Math.min(1, (p - .62) / .2)).toFixed(3));
+        a.style.setProperty('--apt', Math.max(0, Math.min(1, (p - (small ? .55 : .62)) / .2)).toFixed(3));
       } });
     });
     // big word + polaroids
@@ -775,6 +786,16 @@
       var im = $('.region__img img', r);
       g.fromTo(im, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'top top', scrub: true } });
       g.from($$('.region__foot > *, .region__band > *', r), { opacity: 0, y: 40, duration: 1.1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: r, start: 'top 45%' } });
+      if (innerWidth <= 720) {
+        // mobile: a deck of cards — each one rises over the last, which settles back
+        r.style.setProperty('--i', i);
+        if (regs[i + 1]) {
+          var dm = doc.createElement('i'); dm.className = 'dimmer'; r.appendChild(dm);
+          g.to(r, { scale: .9, ease: 'none', scrollTrigger: { trigger: regs[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+          g.to(dm, { opacity: .7, ease: 'none', scrollTrigger: { trigger: regs[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+        }
+        g.fromTo(r, { rotateX: 14, y: 60, opacity: .4 }, { rotateX: 0, y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: r, start: 'top bottom', end: 'top 35%', scrub: true } });
+      }
       if (regs[i + 1] && innerWidth > 1080) { var dm2 = doc.createElement('i'); dm2.className = 'dimmer'; r.appendChild(dm2); }
       if (regs[i + 1] && innerWidth > 1080) g.to(r.querySelector('.dimmer'), { opacity: .65, ease: 'none', scrollTrigger: { trigger: regs[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
     });
