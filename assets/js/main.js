@@ -375,7 +375,7 @@
     var now = new Date();
     $$('[data-live-time]').forEach(function (el) { el.textContent = fTime ? fTime.format(now).replace(' ', ' ').toUpperCase() : ''; });
     $$('[data-live-date]').forEach(function (el) { if (!el.closest('.is-live')) el.textContent = fDate ? fDate.format(now) : ''; });
-    $$('[data-clock]').forEach(function (el) { el.textContent = 'Christchurch ' + (fTime ? fTime.format(now).toUpperCase() : ''); });
+    $$('[data-clock]').forEach(function (el) { el.textContent = fTime ? fTime.format(now).toUpperCase() : ''; });
   }
   tick(); setInterval(tick, 20000);
   // Live conditions: one batched Open-Meteo request, retried, with a wttr.in

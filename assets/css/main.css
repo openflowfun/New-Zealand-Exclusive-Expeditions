@@ -3,9 +3,9 @@
    ===================================================================== */
 
 /* ---------- Fonts (self-hosted: no third-party requests, China-friendly) ---------- */
-@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:90%}
-@font-face{font-family:"Fraunces";src:url(../fonts/fraunces-latin-opsz-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;size-adjust:90%}
-@font-face{font-family:"Jost";src:url(../fonts/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:104%}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap;size-adjust:86%}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap;size-adjust:86%}
+@font-face{font-family:"Montserrat";src:url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:94%}
 
 /* ---------- Tokens ---------- */
 :root{
@@ -15,8 +15,8 @@
   --ivory:#F5F1E8; --ivory-2:#EAE3D4; --white:#fff;
   --text:rgba(245,241,232,.92); --muted:rgba(245,241,232,.62); --faint:rgba(245,241,232,.38);
   --line:rgba(200,169,106,.22); --line-2:rgba(245,241,232,.10);
-  --serif:"Fraunces","Times New Roman",serif;
-  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.77,0,.18,1);
   --pad:clamp(1.25rem,4.2vw,4rem); --maxw:1440px;
   --sec:clamp(6rem,13vw,12rem);
@@ -1839,4 +1839,15 @@ html,body{overflow-x:clip}
   .svc__ctrl{gap:.9rem;margin-top:.2rem}
   .svc__head{margin-bottom:.6rem!important}
   .svc__num{display:none!important}
+}
+
+/* ============ v13 ============ */
+@media (max-width:720px){
+  .menu__inner{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  .menu__list>li>a,.menu__toggle{font-size:1.32rem;padding:.62rem 0;gap:.8rem}
+  .menu__list>li>a::before,.menu__toggle::before{font-size:.62rem}
+  .menu__sub{padding:0 0 .7rem 1.8rem;gap:.3rem}
+  .menu__sub a{font-size:.8rem}
+  .menu__foot{margin-top:1.6rem;gap:.6rem;font-size:.8rem}
+  .menu__slogan{font-size:1rem}
 }
