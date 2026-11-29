@@ -18,6 +18,16 @@
      1. Page transitions (curtain + emblem)
      ------------------------------------------------------------------ */
   var pt = $('[data-pt]');
+  // one name per destination, taken from the main menu, used on the way out and on arrival
+  var ptNames = {};
+  $$('.menu a[href]').forEach(function (m) { try { var p = new URL(m.href, location.href).pathname.replace(/index\.html$/, ''); if (!ptNames[p]) ptNames[p] = (m.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) {} });
+  function ptName(path, a) {
+    var p = path.replace(/index\.html$/, '');
+    var home = (new URL($('.menu a[href]') ? $('.menu a[href]').href : '/', location.href)).pathname.replace(/index\.html$/, '');
+    if (p === home) return 'Home';
+    if (ptNames[p]) return ptNames[p] === 'All services' ? 'Services' : ptNames[p];
+    return ((a && a.textContent) || '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'NZEE';
+  }
   if (pt) {
     // entrance is CSS-driven (html.js .pt animates away on load)
     html.classList.add('pt-ready');
@@ -32,7 +42,9 @@
       if (url.pathname === location.pathname && url.hash) return;
       e.preventDefault();
       var lab = $('[data-pt-label]', pt);
-      if (lab) lab.textContent = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'NZEE';
+      var nm = ptName(url.pathname, a);
+      if (lab) lab.textContent = nm;
+      try { sessionStorage.setItem('nzee-pt', nm); } catch (err) {}
       html.classList.add('pt-leave');
       setTimeout(function () { location.href = a.href; }, 720);
     });

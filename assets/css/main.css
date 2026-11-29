@@ -1755,3 +1755,52 @@ html,body{overflow-x:clip}
   .svc__body .ticks li{font-size:.82rem}
   .svc__bar{display:none}
 }
+
+/* ============ v11 · all screens ============ */
+.rail__pct{display:none!important}
+.footer__giant{-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 55%,transparent 78%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.35) 55%,transparent 78%)}
+/* menu: Services opens its own list */
+.menu__toggle{display:flex;align-items:baseline;gap:1rem;width:100%;padding:.9rem 0;background:none;border:0;cursor:pointer;font-family:var(--serif);font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;color:var(--ivory);text-align:left;transition:color .4s,padding .5s var(--ease)}
+.menu__toggle::before{content:counter(m,decimal-leading-zero);font-size:.8rem;font-style:italic;color:var(--gold)}
+.menu__toggle:hover{color:var(--gold-hi);padding-left:.6rem}
+.menu__toggle i{position:relative;width:14px;height:14px;margin-left:auto;align-self:center;flex:none}
+.menu__toggle i::before,.menu__toggle i::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:var(--gold);transition:transform .5s var(--ease)}
+.menu__toggle i::after{transform:rotate(90deg)}
+.menu__has-sub.is-open .menu__toggle i::after{transform:rotate(0)}
+.menu__has-sub .menu__sub{display:none}
+.menu__has-sub.is-open .menu__sub{display:grid;animation:subIn .55s var(--ease) both}
+@keyframes subIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* pinned sections fit one screen */
+.pcard__img{height:var(--pc-img,clamp(240px,38vh,400px))!important}
+.hscroll__pin{justify-content:center}
+.svc__slide{grid-template-rows:none}
+@media (max-width:720px){
+  .svc__slide{grid-template-rows:var(--svc-media,32svh) auto!important}
+}
+/* services pinned (desktop): compact enough that the whole slide fits one screen */
+@media (min-width:721px){
+  .svc>.container:last-child{display:none}
+  .svc .svc__head{margin-bottom:clamp(1rem,2.4vh,2rem)}
+  .svc .svc__head .h2{font-size:clamp(2rem,5.2vh,3.6rem)}
+  .svc__body{padding:clamp(1rem,3vh,2.2rem) clamp(1.5rem,3vw,3.5rem);gap:clamp(.45rem,1.3vh,1rem)}
+  .svc__body .h3{font-size:clamp(1.6rem,4vh,2.6rem)}
+  .svc__desc{font-size:clamp(.86rem,1.7vh,1rem);line-height:1.55}
+  .svc__body .ticks li{padding-block:clamp(.2rem,.7vh,.45rem)}
+}
+@media (min-width:721px){
+  .pillars .hscroll__pin{gap:clamp(1rem,2.6vh,2.2rem)}
+  .pillars .hscroll__head .h2{font-size:clamp(2rem,5.2vh,3.6rem)}
+  .pillars .hscroll__head{gap:.4rem 2rem}
+  .pcard__body{padding:clamp(1rem,2.4vh,1.6rem) 1.6rem clamp(1.1rem,2.6vh,1.8rem)}
+}
+@media (min-width:721px){
+  .svc .svc__head{position:relative}
+  .svc .svc__ctrl{position:absolute;right:var(--pad);bottom:0}
+  .pillars .hscroll__head{position:relative}
+  .pillars .pillars__count{position:absolute;right:var(--pad);bottom:0;margin:0}
+}
+@media (min-width:721px) and (max-height:860px){
+  .svc .svc__head .shead__meta,.pillars .hscroll__head .shead__meta{display:none}
+  .svc__body .ticks{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem}
+  .svc__body .ticks li{font-size:.84rem}
+}
