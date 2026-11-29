@@ -1703,3 +1703,55 @@ html,body{overflow-x:clip}
   .fn-short{display:block}
   .footer__note{max-width:none;width:100%;text-align:center!important;font-size:.68rem;line-height:1.6;margin-inline:auto}
 }
+
+/* ============ v10 ============ */
+@media (min-width:721px){br.mbr{display:none}}
+@media (max-width:720px){br.dbr{display:none}}
+/* Openflow credit: quiet in the text colour, full brand colour on hover / tap (all screens) */
+.footer__credit img{filter:brightness(0) invert(1);opacity:.42;transition:filter .5s var(--ease),opacity .5s var(--ease),transform .5s var(--ease)}
+.footer__credit-mark{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.footer__credit a:hover img,.footer__credit a:focus-visible img,.footer__credit a:active img,.footer__credit-mark:hover img,.footer__credit-mark:focus img,.footer__credit-mark:active img{filter:none;opacity:1;transform:translateY(-1px)}
+@media (max-width:720px){
+  /* entry gate: keep everything inside the screen */
+  .gate__inner{width:100%;max-width:100%;box-sizing:border-box;padding:1.4rem 1.2rem;min-width:0}
+  .gate__inner>*{max-width:100%}
+  .gate__live{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;max-width:100%}
+  .live{min-width:0!important;width:auto;padding:.8rem .3rem!important;overflow:hidden}
+  .live small{white-space:normal;line-height:1.4;letter-spacing:.1em}
+  .live em{white-space:normal;line-height:1.35}
+  .gate__title{font-size:clamp(3.2rem,17vw,5.2rem);letter-spacing:.04em}
+  .gate__kicker{letter-spacing:.24em}
+  .gate__sub{font-size:1.15rem}
+  .gate__enter{max-width:100%}
+  /* hero strapline: two lines */
+  .hero__sub{font-size:.62rem;letter-spacing:.16em;line-height:1.9;white-space:nowrap}
+  /* aperture words: four lines */
+  .aperture__big{font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.18}
+  /* services: scroll-driven, keep the header visible */
+  .svc{padding-block:calc(var(--header-h) + 1rem) 2rem}
+  .svc__head{margin-bottom:1.2rem}
+  /* pillars: scroll-driven horizontal track on phones too */
+  .hscroll__track{overflow:visible!important;width:max-content!important;scroll-snap-type:none!important;padding-bottom:0}
+  .pcard{width:78vw!important}
+  /* enquiry forms: everything centred */
+  .qform,.form,.qform__title,.form__title{text-align:center}
+  .field input,.field select,.field textarea{text-align:center;text-align-last:center}
+  .field label{left:0;right:0;text-align:center;transform-origin:50% 0}
+  .field select{background-position:calc(100% - 10px) 1.9rem,calc(100% - 5px) 1.9rem}
+  .consent-check{justify-content:center;text-align:center}
+  .form__foot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center}
+  .form__status,.turnstile{text-align:center;display:flex;justify-content:center}
+  /* credit on one line */
+  .footer__credit{flex-direction:row!important;flex-wrap:nowrap;gap:.6rem;letter-spacing:.22em;font-size:.56rem;white-space:nowrap}
+  .footer__credit img{height:18px}
+}
+@media (max-width:720px){.svc{padding-top:3rem}}
+@media (max-width:720px){
+  .svc__slide{grid-template-rows:32svh auto!important}
+  .svc__media{height:auto!important;min-height:0}
+  .svc__body{gap:.6rem;padding:1.4rem 1.2rem 1.6rem!important}
+  .svc__body .h3{font-size:1.7rem}
+  .svc__desc{font-size:.92rem;line-height:1.55}
+  .svc__body .ticks li{font-size:.82rem}
+  .svc__bar{display:none}
+}
