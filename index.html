@@ -28,9 +28,9 @@ fit();window.addEventListener('orientationchange',function(){setTimeout(fit,60);
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./site.webmanifest">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link rel="preload" href="./assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/css/main.css?v=1795941206">
+<link rel="preload" href="./assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/main.css?v=1795943781">
 <script>document.documentElement.classList.replace('no-js','js');
 (function(){var h=document.documentElement,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},r=document.referrer||'';
 var internal=r.indexOf(location.origin)===0&&n.type!=='reload'&&n.type!=='back_forward';
@@ -548,7 +548,21 @@ if(!internal&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))h.classL
   <h2 class="h2" data-split><span class="tl-l">Confidence,</span> <span class="tl-l"><em>by design.</em></span></h2>
   <p class="shead__lead" data-reveal>Our approach is calm, considered and discreet: confidence and reassurance, never&nbsp;intimidation.</p>
 </header>
-    <svg class="commit__path" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M0 100 L170 40 L260 78 L380 18 L520 92 L640 46 L760 84 L880 22 L1010 70 L1200 30"/></svg>
+    <div class="route" data-route aria-hidden="true">
+      <svg viewBox="0 0 1200 180">
+        <defs>
+          <linearGradient id="routeGold" x1="0" x2="1"><stop offset="0" stop-color="#c8a96a" stop-opacity=".15"/><stop offset=".25" stop-color="#c8a96a"/><stop offset="1" stop-color="#f6e3b0"/></linearGradient>
+          <linearGradient id="ridgeFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a96a" stop-opacity=".16"/><stop offset="1" stop-color="#c8a96a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="haloG"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".55"/><stop offset="1" stop-color="#c8a96a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="route__ridge" d="M0 150 L70 118 L130 132 L210 84 L270 106 L350 58 L410 88 L500 36 L560 70 L640 52 L720 94 L800 40 L860 66 L950 30 L1020 72 L1100 54 L1200 88 L1200 180 L0 180Z"/>
+        <path class="route__ridge-line" d="M0 150 L70 118 L130 132 L210 84 L270 106 L350 58 L410 88 L500 36 L560 70 L640 52 L720 94 L800 40 L860 66 L950 30 L1020 72 L1100 54 L1200 88"/>
+        <path class="route__track" d="M0 128 C 120 128, 190 86, 300 92 S 470 136, 600 120 S 800 70, 900 82 S 1080 132, 1200 108"/>
+        <path class="route__done" d="M0 128 C 120 128, 190 86, 300 92 S 470 136, 600 120 S 800 70, 900 82 S 1080 132, 1200 108"/>
+        <g class="route__cp" data-cp="0.125"><circle class="route__cp-ring" r="15"/><circle class="route__cp-core" r="5.5"/><path class="route__cp-tick" d="M-5 0.5 L-1.5 4 L5.5 -3.5"/></g><g class="route__cp" data-cp="0.375"><circle class="route__cp-ring" r="15"/><circle class="route__cp-core" r="5.5"/><path class="route__cp-tick" d="M-5 0.5 L-1.5 4 L5.5 -3.5"/></g><g class="route__cp" data-cp="0.625"><circle class="route__cp-ring" r="15"/><circle class="route__cp-core" r="5.5"/><path class="route__cp-tick" d="M-5 0.5 L-1.5 4 L5.5 -3.5"/></g><g class="route__cp" data-cp="0.875"><circle class="route__cp-ring" r="15"/><circle class="route__cp-core" r="5.5"/><path class="route__cp-tick" d="M-5 0.5 L-1.5 4 L5.5 -3.5"/></g>
+        <g class="route__car"><circle class="route__halo" r="34" fill="url(#haloG)"/><circle class="route__scan" r="14"/><circle class="route__dot" r="5.5"/></g>
+      </svg>
+    </div>
     <ol class="commit__grid" data-stagger>
       <li><span class="commit__icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg></span><b>Considered Planning</b><p>Pre-travel risk assessments, route and destination assessments, and travel safety planning before you&nbsp;arrive.</p></li>
       <li><span class="commit__icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18.5h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.3A3.4 3.4 0 0 0 7 18.5z"/><path d="M10 21l1-1.5M14 21l1-1.5"/></svg></span><b>Continuous Awareness</b><p>Road and weather conditions monitored across alpine passes and remote regions, with alternatives&nbsp;ready.</p></li>
@@ -731,7 +745,7 @@ if(!internal&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))h.classL
     </ul>
   </div>
   <div class="footer__credit container">
-    <span>Digitally powered by</span><span class="footer__credit-mark" tabindex="0"><img src="./assets/img/openflow-wordmark.webp" alt="Openflow" width="96" height="24" loading="lazy"></span>
+    <span>Digitally powered by</span><a href="https://www.openflow.fun" rel="noopener" target="_blank" aria-label="Openflow (opens in a new tab)"><img src="./assets/img/openflow-wordmark.webp" alt="Openflow" width="96" height="24" loading="lazy"></a>
   </div>
   <p class="footer__giant" aria-hidden="true">NZEE</p>
 </footer>
@@ -752,10 +766,10 @@ if(!internal&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))h.classL
   </div>
 </div>
 <script>window.NZEE = {"ga": "", "turnstile": "", "endpoint": "/api/enquiry", "email": "nzexclusiveexpeditions@gmail.com"};</script>
-<script src="./assets/js/vendor/lenis.min.js?v=1795941206" defer></script>
-<script src="./assets/js/vendor/gsap.min.js?v=1795941206" defer></script>
-<script src="./assets/js/vendor/ScrollTrigger.min.js?v=1795941206" defer></script>
-<script src="./assets/js/main.js?v=1795941206" defer></script>
-<script src="./assets/js/motion.js?v=1795941206" defer></script>
+<script src="./assets/js/vendor/lenis.min.js?v=1795943781" defer></script>
+<script src="./assets/js/vendor/gsap.min.js?v=1795943781" defer></script>
+<script src="./assets/js/vendor/ScrollTrigger.min.js?v=1795943781" defer></script>
+<script src="./assets/js/main.js?v=1795943781" defer></script>
+<script src="./assets/js/motion.js?v=1795943781" defer></script>
 </body>
 </html>

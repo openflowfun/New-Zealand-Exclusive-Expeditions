@@ -562,9 +562,35 @@
       if (entered) return; entered = true;
       store.sset('nzee-entered', '1');
       gate.classList.add('is-leaving'); if (scene) scene.boost();
-      setTimeout(function () { gate.classList.add('is-open'); html.classList.add('pt-skip-in'); html.classList.remove('gate-on', 'gate-boot'); gate.classList.add('is-fading'); }, reduced ? 0 : 650);
-      setTimeout(function () { done(); if (dock) dock.classList.remove('is-away'); if (!html.classList.contains('hero-quiet')) lenis && lenis.start(); }, reduced ? 50 : 1200);
-      setTimeout(function () { gate.classList.add('is-gone'); if (scene) scene.stop(); }, reduced ? 400 : 2300);
+      if (reduced || !hasGSAP) {
+        setTimeout(function () { gate.classList.add('is-open'); html.classList.add('pt-skip-in'); html.classList.remove('gate-on', 'gate-boot'); gate.classList.add('is-fading'); }, reduced ? 0 : 650);
+        setTimeout(function () { done(); if (dock) dock.classList.remove('is-away'); if (!html.classList.contains('hero-quiet')) lenis && lenis.start(); }, reduced ? 50 : 1200);
+        setTimeout(function () { gate.classList.add('is-gone'); if (scene) scene.stop(); }, reduced ? 400 : 2300);
+        return;
+      }
+      // Iris: a soft-edged gold aperture opens from the button and the film blooms through it
+      var g = window.gsap, btn = $('[data-enter]', gate), br = btn ? btn.getBoundingClientRect() : null;
+      var cx = br ? br.left + br.width / 2 : innerWidth / 2, cy = br ? br.top + br.height / 2 : innerHeight / 2;
+      var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 260;
+      var ring = doc.createElement('div'); ring.className = 'iris-ring'; ring.style.left = cx + 'px'; ring.style.top = cy + 'px'; doc.body.appendChild(ring);
+      var flare = doc.createElement('div'); flare.className = 'iris-flare'; flare.style.left = cx + 'px'; flare.style.top = cy + 'px'; doc.body.appendChild(flare);
+      var st = { r: 0 }, feather = Math.max(120, Math.min(innerWidth, innerHeight) * .28);
+      var paint = function () {
+        var m = 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, transparent ' + st.r + 'px, rgba(0,0,0,.55) ' + (st.r + feather * .45) + 'px, #000 ' + (st.r + feather) + 'px)';
+        gate.style.webkitMaskImage = m; gate.style.maskImage = m;
+        ring.style.width = ring.style.height = (st.r * 2 + feather * .5) + 'px';
+      };
+      var media = $('.hero__media');
+      var tl = g.timeline({ delay: .32 });
+      tl.call(function () { html.classList.add('pt-skip-in'); html.classList.remove('gate-on', 'gate-boot'); gate.classList.add('is-fading'); })
+        .fromTo(flare, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .45, ease: 'power2.out' }, 0)
+        .to(flare, { opacity: 0, scale: 2.4, duration: .9, ease: 'power2.in' }, .35)
+        .to(st, { r: far, duration: 2.3, ease: 'power2.inOut', onUpdate: paint }, .15)
+        .fromTo(ring, { opacity: 0 }, { opacity: 1, duration: .35 }, .15)
+        .to(ring, { opacity: 0, duration: .8, ease: 'power1.in' }, 1.6)
+        .call(function () { done(); if (dock) dock.classList.remove('is-away'); if (!html.classList.contains('hero-quiet')) lenis && lenis.start(); }, null, .75)
+        .call(function () { gate.classList.add('is-gone'); if (scene) scene.stop(); ring.remove(); flare.remove(); gate.style.webkitMaskImage = gate.style.maskImage = ''; }, null, 2.5);
+      if (media) tl.fromTo(media, { scale: 1.16, filter: 'brightness(.55) saturate(.7)' }, { scale: 1, filter: 'brightness(1) saturate(1)', duration: 2.6, ease: 'expo.out', clearProps: 'transform,filter' }, .15);
     };
     $$('[data-enter]', gate).forEach(function (b) { b.addEventListener('click', enter); });
     gate.addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
@@ -666,8 +692,8 @@
     html.classList.add('hero-quiet');
     lenis && lenis.stop();
     var asked = false, done = false, readyAt = Infinity;
-    var arm = function () { if (readyAt === Infinity) readyAt = performance.now() + 2000; };
-    if (window.__reelStart) readyAt = window.__reelStart + 2000; else doc.addEventListener('reel:start', function () { readyAt = window.__reelStart + 2000; }, { once: true });
+    var arm = function () { if (readyAt === Infinity) readyAt = performance.now() + 1200; };
+    if (window.__reelStart) readyAt = window.__reelStart + 1200; else doc.addEventListener('reel:start', function () { readyAt = window.__reelStart + 1200; }, { once: true });
     setTimeout(arm, 3000); // if the film is slow to arrive, don't hold the page hostage
     var reveal = function () {
       if (done) return; done = true;
@@ -690,7 +716,7 @@
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, intent, { passive: false }); });
     var cue = $('[data-hero-cue]');
     if (cue) cue.addEventListener('click', function () { asked = true; wait(); });
-    var auto = function () { setTimeout(function () { if (!done) reveal(); }, 2500); };
+    var auto = function () { setTimeout(function () { if (!done) reveal(); }, 1200); };
     if (window.__reelStart && !html.classList.contains('gate-on')) auto();
     else { var fired = false, go1 = function () { if (fired) return; fired = true; auto(); }; doc.addEventListener('reel:start', go1, { once: true }); setTimeout(go1, 3500); }
   }
@@ -854,6 +880,22 @@
       };
       fitPil(); ST.addEventListener('refreshInit', fitPil); ST.refresh();
     }
+    // Confidence, by design: an escorted route — a guarded vehicle travels the alpine road, securing each checkpoint
+    $$('[data-route]').forEach(function (rt) {
+      var done = $('.route__done', rt), car = $('.route__car', rt), cps = $$('.route__cp', rt);
+      var len = done.getTotalLength(), items = $$('.commit__grid > li', rt.closest('section'));
+      done.style.strokeDasharray = len; done.style.strokeDashoffset = len;
+      var at = function (x) { var lo = 0, hi = len; for (var k = 0; k < 24; k++) { var mid = (lo + hi) / 2; if (done.getPointAtLength(mid).x < x) lo = mid; else hi = mid; } return lo; };
+      var marks = cps.map(function (c) { var l = at(parseFloat(c.getAttribute('data-cp')) * 1200), pt = done.getPointAtLength(l); c.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')'); return l; });
+      var place = function (p) {
+        var l = len * p, pt = done.getPointAtLength(l);
+        done.style.strokeDashoffset = len - l;
+        car.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
+        marks.forEach(function (m, i) { var on = l >= m - 1; cps[i].classList.toggle('is-on', on); if (items[i]) items[i].classList.toggle('is-secured', on); });
+      };
+      place(0);
+      ST.create({ trigger: rt, start: 'top 85%', end: 'bottom 30%', scrub: .6, onUpdate: function (self) { place(Math.min(1, self.progress * 1.04)); } });
+    });
     // pillar counter
     var hs = $('[data-hscroll]'), cnt = $('[data-hs-now]');
     if (hs && cnt) ST.create({ trigger: $('.hscroll__pin', hs), start: 'top top', end: function () { return '+=' + Math.max(1, $('[data-hscroll-track]', hs).scrollWidth - innerWidth); }, onUpdate: function (self) { cnt.textContent = ('0' + Math.min(8, Math.floor(self.progress * 8) + 1)).slice(-2); } });
