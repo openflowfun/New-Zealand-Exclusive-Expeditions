@@ -1851,3 +1851,7 @@ html,body{overflow-x:clip}
   .menu__foot{margin-top:1.6rem;gap:.6rem;font-size:.8rem}
   .menu__slogan{font-size:1rem}
 }
+
+/* client-preview watermark (only injected into preview builds) */
+.pv-mark{position:fixed;left:14px;bottom:14px;z-index:9998;pointer-events:none;font:500 .58rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(245,241,232,.55);padding:.55rem .8rem;border:1px solid rgba(200,169,106,.35);border-radius:100px;background:rgba(11,11,12,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:720px){.pv-mark{left:50%;transform:translateX(-50%);bottom:auto;top:calc(var(--header-h) + 6px);font-size:.5rem;padding:.4rem .7rem}}
